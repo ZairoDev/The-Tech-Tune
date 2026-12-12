@@ -42,6 +42,7 @@ export function CrmTabs<Id extends string>({
               id={`${base}-${option.id}`}
               className={tabClass}
               data-tone={option.tone}
+              data-tab={option.id}
               aria-selected={selected}
               aria-controls={`${base}-panel`}
               tabIndex={selected ? 0 : -1}

@@ -1,6 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { CRMDecorativeShapes } from "./shapes";
 
 export function CRMHero() {
   return (
@@ -8,14 +7,14 @@ export function CRMHero() {
       <div className="crm-hero-copy">
         <p className="studio-hero-label"><span /> Custom CRM development</p>
         <h1 id="crm-title">
-          <span className="crm-hero-line">Every relationship.</span>
-          <span className="crm-hero-line">One powerful system.</span>
-          <span className="studio-hero-accent">Built around your business.</span>
+          <span className="crm-hero-line">Every lead.</span>
+          <span className="crm-hero-line">One place.</span>
+          <span className="studio-hero-accent">A CRM built around your business.</span>
         </h1>
-        
+        <p className="crm-hero-lead">Keep enquiries, contacts and follow-ups in one workspace built for the way your team works.</p>
         <div className="studio-hero-actions">
           <a className="studio-button studio-button-coral" href="#contact">Build your CRM <ArrowUpRight size={20} aria-hidden="true" /></a>
-          <a className="studio-text-link" href="#tunedesk">Explore the experience <ArrowDownRight size={17} aria-hidden="true" /></a>
+          <a className="studio-text-link" href="#tunedesk">Try the CRM demo <ArrowDownRight size={17} aria-hidden="true" /></a>
         </div>
       </div>
       
@@ -30,7 +29,6 @@ export function CRMHero() {
         />
         <div className="crm-hero-photo-wash" aria-hidden="true" />
         <div className="crm-hero-orbits" aria-hidden="true"><i /><i /><i /></div>
-        {/* <CRMDecorativeShapes /> */}
         <p className="studio-art-edition crm-art-label"><span /> Sample desk</p>
         <article className="crm-hero-card crm-float-a" aria-hidden="true">
           <span>New lead</span>

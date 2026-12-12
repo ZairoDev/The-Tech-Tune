@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CrmHeading } from "./heading";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { WaveMark } from "../art";
 import { CrmTabs } from "./tabs";
 import {
   demoContacts,
@@ -30,6 +31,7 @@ export function CRMDashboardDemo() {
   const [tab, setTab] = useState<DeskTab>("overview");
   const [leads, setLeads] = useState<DemoLead[]>(() => demoLeads.map((lead) => ({ ...lead })));
   const [notice, setNotice] = useState("");
+  const desk = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [contactId, setContactId] = useState(demoContacts[0].id);
   const [rule, setRule] = useState(0);
@@ -80,38 +82,59 @@ export function CRMDashboardDemo() {
   return (
     <section id="tunedesk" className="studio-section" aria-labelledby="crm-desk-title">
       <div className="studio-frame">
-        <CrmHeading
-          id="crm-desk-title"
-          title={<>Meet your business,<br />in sync.</>}
-          copy="TuneDesk is a concept we use to show the kind of CRM we design. Every name and number in it is a sample."
-        />
-        <div className="crm-desk" data-ui>
-          <header className="crm-desk-bar"><strong>TuneDesk<span>.</span></strong><span>Illustrative demo</span></header>
-        <CrmTabs
-          label="TuneDesk demo"
-          options={deskTabs}
-          active={tab}
-          onChange={(id) => { stopRun(); setTab(id); }}
-          className="crm-desk-workspace"
-          tabListClass="crm-tablist"
-          tabClass="crm-tab"
-          panelClass="crm-panel"
-        >
-          <div key={tab} className="crm-panel-in">
-            {tab === "overview" ? <Overview leads={leads} /> : null}
-            {tab === "pipeline" ? <Pipeline leads={leads} notice={notice} onMove={moveLead} /> : null}
-            {tab === "contacts" ? <Contacts query={query} contactId={contactId} onQuery={setQuery} onSelect={setContactId} /> : null}
-            {tab === "automation" ? <Automation rule={rule} running={running} onPick={setRule} onRun={runSample} /> : null}
-            {tab === "reports" ? <Reports /> : null}
+        <div className="studio-section-intro crm-desk-intro">
+          <div>
+            <p className="studio-hero-label"><span /> Interactive CRM demo</p>
+            <h2 id="crm-desk-title">Meet your business,<br />in sync.</h2>
           </div>
-        </CrmTabs>
+          <p>Take TuneDesk for a spin. Move a sample lead, find a contact or run an automation.</p>
+        </div>
+        <div className="crm-desk" data-ui ref={desk}>
+          <header className="crm-desk-bar">
+            <strong><WaveMark aria-hidden="true" /> TuneDesk<span>.</span></strong>
+            <span>Sample workspace</span>
+          </header>
+          <CrmTabs
+            label="TuneDesk demo"
+            options={deskTabs}
+            active={tab}
+            onChange={(id) => { stopRun(); setTab(id); }}
+            className="crm-desk-workspace"
+            tabListClass="crm-tablist"
+            tabClass="crm-tab"
+            panelClass="crm-panel"
+          >
+            <div key={tab} className="crm-panel-in">
+              {tab === "overview" ? <Overview leads={leads} onExplore={() => {
+                const pipelineTab = desk.current?.querySelector<HTMLButtonElement>('[role="tab"][data-tab="pipeline"]');
+                pipelineTab?.focus();
+                setTab("pipeline");
+              }} /> : null}
+              {tab === "pipeline" ? <Pipeline leads={leads} notice={notice} onMove={moveLead} /> : null}
+              {tab === "contacts" ? <Contacts query={query} contactId={contactId} onQuery={setQuery} onSelect={setContactId} /> : null}
+              {tab === "automation" ? <Automation rule={rule} running={running} onPick={setRule} onRun={runSample} /> : null}
+              {tab === "reports" ? <Reports /> : null}
+            </div>
+          </CrmTabs>
+          <footer className="crm-desk-footer">
+            <span>All records are sample data.</span>
+            <button type="button" className="studio-text-link" onClick={() => {
+              stopRun();
+              setLeads(demoLeads);
+              setNotice("Sample workspace reset.");
+              setQuery("");
+              setContactId(demoContacts[0].id);
+              setRule(0);
+            }}><RotateCcw size={16} aria-hidden="true" /> Reset demo</button>
+            <span className="studio-sr" role="status">{notice}</span>
+          </footer>
         </div>
       </div>
     </section>
   );
 }
 
-function Overview({ leads }: { leads: readonly DemoLead[] }) {
+function Overview({ leads, onExplore }: { leads: readonly DemoLead[]; onExplore: () => void }) {
   const open = leads.filter((lead) => lead.stage !== "won").length;
   const talking = leads.filter((lead) => lead.stage === "progress").length;
   const won = leads.filter((lead) => lead.stage === "won").length;
@@ -124,26 +147,24 @@ function Overview({ leads }: { leads: readonly DemoLead[] }) {
   ];
   const max = Math.max(1, ...pipelineStages.map((stage) => leads.filter((lead) => lead.stage === stage.id).length));
 
-  const [lead, ...rest] = metrics;
-
   return (
     <div className="crm-overview">
-      <p className="crm-note">Counts from the sample pipeline. Move a card in Sales Pipeline and these change.</p>
-      <div className="crm-metrics">
-        <article className="crm-metric-hero">
-          <span>{lead.label}</span>
-          <strong>{lead.value}</strong>
-        </article>
-        <div className="crm-metric-rail">
-          {rest.map((metric) => (
-            <article key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </article>
-          ))}
-        </div>
+      <div className="crm-overview-head">
+        <h3>Pipeline at a glance</h3>
+        <button className="studio-text-link" type="button" onClick={onExplore}>
+          Try the sales pipeline <ArrowUpRight size={17} aria-hidden="true" />
+        </button>
       </div>
+      <dl className="crm-metrics">
+        {metrics.map((metric) => (
+          <div key={metric.label}>
+            <dt>{metric.label}</dt>
+            <dd>{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="crm-stage-bars" aria-label="Sample pipeline by stage">
+        <h3>Leads by stage</h3>
         {pipelineStages.map((stage) => {
           const count = leads.filter((lead) => lead.stage === stage.id).length;
           return (
@@ -156,8 +177,7 @@ function Overview({ leads }: { leads: readonly DemoLead[] }) {
         })}
       </div>
       <div className="crm-sample-log">
-        <h3>Sample log</h3>
-        <p className="crm-note">A fixed sample. It stays put when you move the cards.</p>
+        <h3>Sample activity</h3>
         <ul className="crm-activity">
           {sampleActivity.map((item) => (
             <li key={item.id}><time>{item.time}</time><p>{item.text}</p></li>
@@ -174,7 +194,7 @@ function Pipeline({ leads, notice, onMove }: { leads: readonly DemoLead[]; notic
   return (
     <div className="crm-pipeline-wrap">
       <p className="crm-note">Drag a card onto a stage, or choose a stage on the card. These are sample leads.</p>
-      <p className="crm-note" aria-live="polite">{notice}</p>
+      <p className="crm-note crm-move-notice">{notice}</p>
       <div className="crm-pipeline">
         {pipelineStages.map((stage) => {
           const column = leads.filter((lead) => lead.stage === stage.id);

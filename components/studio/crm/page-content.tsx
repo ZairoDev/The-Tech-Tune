@@ -19,8 +19,8 @@ export default function CrmPage() {
       <CRMHero />
       <CRMMarquee />
       <CRMIntroduction />
-      <CRMTransformation />
       <CRMDashboardDemo />
+      <CRMTransformation />
       <CRMCapabilities />
       <CRMAutomationFlow />
       <CRMIndustrySelector />
