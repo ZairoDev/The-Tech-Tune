@@ -1,0 +1,28 @@
+/* The studio layout does not load Tailwind, so the card deal carries the layout it needs. */
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.inset-0 { inset: 0; }
+.top-0 { top: 0; }
+.left-0 { left: 0; }
+.top-1\/2 { top: 50%; }
+.left-1\/2 { left: 50%; }
+.h-0 { height: 0; }
+.w-0 { width: 0; }
+.h-full { height: 100%; }
+.h-svh { height: 100svh; }
+.overflow-hidden { overflow: hidden; }
+.pointer-events-none { pointer-events: none; }
+.will-change-transform { will-change: transform; }
+.\[transform-style\:preserve-3d\] { transform-style: preserve-3d; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

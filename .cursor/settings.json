@@ -2,6 +2,9 @@
   "plugins": {
     "pstack": {
       "enabled": true
+    },
+    "gsap-skills": {
+      "enabled": true
     }
   }
 }

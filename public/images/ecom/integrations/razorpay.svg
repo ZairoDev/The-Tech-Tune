@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Razorpay</title>
+  <desc id="desc">UPI, cards and wallets</desc>
+  <rect width="800" height="800" fill="#b6a4ef"/>
+  <circle cx="72" cy="72" r="10" fill="#bc422f"/>
+  <text x="100" y="81" fill="#181716" font-family="Manrope,system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="3">STORE CONNECTION</text>
+  <image href="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UmF6b3JwYXk8L3RpdGxlPjxwYXRoIGZpbGw9IiMxODE3MTYiIGQ9Ik0yMi40MzYgMGwtMTEuOTEgNy43NzMtMS4xNzQgNC4yNzYgNi42MjUtNC4yOTdMMTEuNjUgMjRoNC4zOTFsNi4zOTUtMjR6TTE0LjI2IDEwLjA5OEwzLjM4OSAxNy4xNjYgMS41NjQgMjRoOS4wMDhsMy42ODgtMTMuOTAyWiIvPjwvc3ZnPg==" x="265" y="205" width="270" height="270" preserveAspectRatio="xMidYMid meet"/>
+  <text x="64" y="630" fill="#181716" font-family="Manrope,system-ui,sans-serif" font-size="58" font-weight="800" letter-spacing="-2">Razorpay</text>
+  <text x="64" y="686" fill="#181716" opacity=".72" font-family="Manrope,system-ui,sans-serif" font-size="27" font-weight="500">UPI, cards and wallets</text>
+  <path d="M64 736H736" stroke="#181716" stroke-width="3" opacity=".25"/>
+</svg>

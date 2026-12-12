@@ -1,0 +1,150 @@
+.rank-page { background: var(--studio-base); color: var(--studio-ink); }
+
+.rank-hero { padding-top: clamp(12px, 2vw, 28px); }
+
+.rank-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+}
+
+.rank-hero h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(48px, 5.5vw, 92px);
+  line-height: .94;
+  letter-spacing: -.067em;
+  text-wrap: initial;
+}
+
+.rank-hero-grid > div > p { max-width: 34ch; font-size: clamp(16px, 1.45vw, 21px); }
+.rank-hero .studio-button { margin-top: 22px; }
+
+.rank-panel { border-top: 2px solid var(--studio-ink); }
+.rank-field { display: grid; gap: 4px; padding-top: 14px; }
+.rank-field > span { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+.rank-field input {
+  width: 100%;
+  padding: 6px 0 10px;
+  border: 0;
+  border-bottom: 2px solid var(--studio-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--studio-ink);
+  font-size: clamp(28px, 3.2vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+
+.rank-note,
+.rank-empty { max-width: 48ch; margin-top: 12px; font-size: 15px; }
+
+.rank-results { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+
+.rank-results li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  background: var(--studio-paper);
+}
+
+.rank-results p:first-child { color: var(--studio-coral-type); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.rank-results h3 { margin-top: 4px; font-size: clamp(22px, 2vw, 32px); line-height: 1.05; letter-spacing: -.045em; }
+.rank-results li p:last-child { max-width: 42ch; margin-top: 6px; }
+.rank-thumb { position: relative; aspect-ratio: 1; margin: 0; background: var(--studio-base); }
+
+.rank-passages-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+
+.rank-passages h2 { font-size: clamp(42px, 5.6vw, 88px); line-height: .96; letter-spacing: -.069em; }
+.rank-passages ol { margin: 0; padding: 0; list-style: none; }
+
+.rank-passages li {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 22px;
+  border-top: 1px solid var(--studio-ink);
+}
+
+.rank-passages li:last-child { border-bottom: 1px solid var(--studio-ink); }
+.rank-passages h3 { font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -.045em; }
+.rank-passages li p { max-width: 42ch; }
+
+.rank-report { background: var(--studio-paper); }
+.rank-report dl { margin: 0; }
+.rank-report dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--studio-ink);
+}
+.rank-report dl > div:last-child { border-bottom: 1px solid var(--studio-ink); }
+.rank-report dt { font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; letter-spacing: -.03em; }
+.rank-report dd { max-width: 52ch; margin: 0; }
+
+.rank-close {
+  position: relative;
+  background: var(--studio-base);
+  scroll-margin-top: 20px;
+}
+
+/* Studio pages don't load the Tailwind utility sheet, so the flood's
+   layout is set here. The copy sits on top; empty space still hits the fluid. */
+.rank-close-flood {
+  position: relative;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.rank-close-flood > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rank-close-copy {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding-top: var(--studio-space);
+  pointer-events: none;
+}
+
+.rank-close-copy a { pointer-events: auto; }
+
+.rank-close h2 { max-width: 16ch; font-size: clamp(36px, 4.8vw, 72px); line-height: .96; letter-spacing: -.06em; }
+.rank-close .studio-button { margin-block: 22px 6px; }
+.rank-close nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+
+@media (max-width: 1050px) {
+  .rank-hero h1 { font-size: clamp(40px, 5.4vw, 68px); }
+}
+
+@media (max-width: 760px) {
+  .rank-hero-grid,
+  .rank-passages-grid,
+  .rank-passages li,
+  .rank-report dl > div { grid-template-columns: 1fr; }
+  .rank-hero h1 { font-size: clamp(37px, 10vw, 64px); }
+  .rank-results li { grid-template-columns: 84px minmax(0, 1fr); }
+}
+
+@media (max-width: 490px) {
+  .rank-field input { font-size: 28px; }
+}

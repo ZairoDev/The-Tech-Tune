@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Stripe</title>
+  <desc id="desc">Global checkout</desc>
+  <rect width="800" height="800" fill="#181716"/>
+  <circle cx="72" cy="72" r="10" fill="#bc422f"/>
+  <text x="100" y="81" fill="#f8f4e9" font-family="Manrope,system-ui,sans-serif" font-size="24" font-weight="800" letter-spacing="3">STORE CONNECTION</text>
+  <image href="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U3RyaXBlPC90aXRsZT48cGF0aCBmaWxsPSIjZjhmNGU5IiBkPSJNMTMuOTc2IDkuMTVjLTIuMTcyLS44MDYtMy4zNTYtMS40MjYtMy4zNTYtMi40MDkgMC0uODMxLjY4My0xLjMwNSAxLjkwMS0xLjMwNSAyLjIyNyAwIDQuNTE1Ljg1OCA2LjA5IDEuNjMxbC44OS01LjQ5NEMxOC4yNTIuOTc1IDE1LjY5NyAwIDEyLjE2NSAwIDkuNjY3IDAgNy41ODkuNjU0IDYuMTA0IDEuODcyIDQuNTYgMy4xNDcgMy43NTcgNC45OTIgMy43NTcgNy4yMThjMCA0LjAzOSAyLjQ2NyA1Ljc2IDYuNDc2IDcuMjE5IDIuNTg1LjkyIDMuNDQ1IDEuNTc0IDMuNDQ1IDIuNTgzIDAgLjk4LS44NCAxLjU0NS0yLjM1NCAxLjU0NS0xLjg3NSAwLTQuOTY1LS45MjEtNi45OS0yLjEwOWwtLjkgNS41NTVDNS4xNzUgMjIuOTkgOC4zODUgMjQgMTEuNzE0IDI0YzIuNjQxIDAgNC44NDMtLjYyNCA2LjMyOC0xLjgxMyAxLjY2NC0xLjMwNSAyLjUyNS0zLjIzNiAyLjUyNS01LjczMiAwLTQuMTI4LTIuNTI0LTUuODUxLTYuNTk0LTcuMzA1aC4wMDN6Ii8+PC9zdmc+" x="265" y="205" width="270" height="270" preserveAspectRatio="xMidYMid meet"/>
+  <text x="64" y="630" fill="#f8f4e9" font-family="Manrope,system-ui,sans-serif" font-size="58" font-weight="800" letter-spacing="-2">Stripe</text>
+  <text x="64" y="686" fill="#f8f4e9" opacity=".72" font-family="Manrope,system-ui,sans-serif" font-size="27" font-weight="500">Global checkout</text>
+  <path d="M64 736H736" stroke="#f8f4e9" stroke-width="3" opacity=".25"/>
+</svg>
