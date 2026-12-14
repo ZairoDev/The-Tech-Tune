@@ -57,10 +57,10 @@ export const explorerPosts = [
     ...concepts[0], asset: "youtube", account: "Rain Lab", caption: "Inside the Rain Lab",
   },
   {
-    ...concepts[1], asset: "explorer-instagram", title: "The first lap is yours.",
+    ...concepts[1], asset: "explorer-instagram-collage", title: "The first lap is yours.",
     description: "A morning run Reel that makes starting feel like the win.",
     goal: "Earn saves and shares", format: "Reel (0:21)", idea: "A first-lap ritual",
-    alt: "Runner tying her shoes on a red running track at sunrise",
+    alt: "Three overlapping social story frames featuring creators, with a heart and emoji reactions",
     account: "First Lap Run Club", caption: "Before the city wakes.", duration: "0:21",
     beats: ["Start with the sound of a shoe landing on the track.", "Cut between laces, breath and the first corner in real time.", "Close with a low-pressure invitation to run one lap tomorrow."],
   },

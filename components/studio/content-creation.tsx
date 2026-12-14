@@ -2,16 +2,17 @@
 
 import dynamic from "next/dynamic";
 import { ArrowDown, ArrowRight, ArrowUpRight, Layers, Target, Video, X } from "lucide-react";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { SITE } from "@/lib/site";
 import { WaveMark } from "./art";
 import { explorerPosts, galleryPosts, type Post } from "./content-creation-content";
 import { CampaignHero } from "./campaign-hero";
 import { CampaignPost, PlatformLogo } from "./campaign-post";
+import { ContentCampaignJourney, ContentQuestions, ContentReach, ContentServices } from "./content-services";
 import { Reveal } from "./interactions";
 import { StudioShell } from "./shell";
 
-const StickerFlood = dynamic(() => import("@/components/ui/sticker-flood"), { ssr: false });
+const SocialFlood = dynamic(() => import("./social-flood"), { ssr: false });
 
 const mailto = `${SITE.emailHref}?subject=${encodeURIComponent("Content campaign with The Tech Tune")}&body=${encodeURIComponent("Hi The Tech Tune,\n\nHere’s what we’re planning to launch:\n\nOur audience:\n\nOur goals and timing:\n")}`;
 
@@ -41,6 +42,16 @@ export default function ContentCreationPage() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
   const active = explorerPosts[selected];
+
+  useEffect(() => {
+    function selectLinkedPost() {
+      const linked = explorerPosts.find(post => window.location.hash === "#cc-tab-" + post.id);
+      if (linked) setPlatform(linked.id);
+    }
+    selectLinkedPost();
+    window.addEventListener("hashchange", selectLinkedPost);
+    return () => window.removeEventListener("hashchange", selectLinkedPost);
+  }, []);
 
   function openBrief(concept: Post) {
     setBrief(concept);
@@ -96,7 +107,7 @@ export default function ContentCreationPage() {
               {concept === active && (
                 <>
                   <div className={`cc-feature cc-tone-${concept.id}`}>
-                    <CampaignPost post={concept} featured onOpen={() => openBrief(concept)} />
+                    <CampaignPost key={concept.asset} post={concept} featured onOpen={() => openBrief(concept)} />
                   </div>
                   <div className="cc-panel-copy">
                     <p className="cc-platform-name"><PlatformLogo id={concept.id} /> {concept.platform}</p>
@@ -115,6 +126,8 @@ export default function ContentCreationPage() {
         </div>
       </section>
 
+      <ContentCampaignJourney />
+
       <section className="studio-section cc-section cc-ideas" aria-labelledby="cc-ideas">
         <div className="studio-frame">
           <div className="studio-section-intro cc-intro">
@@ -124,7 +137,7 @@ export default function ContentCreationPage() {
           <div className="cc-card-grid">
             {galleryPosts.map((concept, index) => (
               <Reveal key={concept.id} className="cc-card-reveal" delay={(index % 3) * .07}>
-                <article className={`cc-card cc-tone-${concept.id}`}>
+                <article id={`cc-idea-${concept.id}`} className={`cc-card cc-tone-${concept.id}`}>
                   <p className="cc-platform-name"><PlatformLogo id={concept.id} /> {concept.platform}</p>
                   <h3>{concept.title}</h3>
                   <p>{concept.description}</p>
@@ -135,6 +148,8 @@ export default function ContentCreationPage() {
           </div>
         </div>
       </section>
+
+      <ContentServices />
 
       <section className="studio-section cc-section cc-process" aria-labelledby="cc-process">
         <div className="studio-frame">
@@ -156,8 +171,11 @@ export default function ContentCreationPage() {
         </div>
       </section>
 
+      <ContentReach />
+      <ContentQuestions />
+
       <section id="contact" className="studio-contact studio-section cc-section cc-contact" aria-labelledby="cc-contact">
-        <StickerFlood className="cc-sticker-flood" look="stickers" fill={0.24} size={0.135} />
+        <SocialFlood />
         <div className="studio-frame studio-contact-grid">
           <h2 id="cc-contact">What are you<br />planning to launch?</h2>
           <div className="studio-contact-aside">

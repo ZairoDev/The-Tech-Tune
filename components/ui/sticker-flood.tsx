@@ -42,8 +42,8 @@ export const stickerNames = Object.keys(art);
 
 /** One sticker, cut out with a white border and a shadow, as a data URL for an <img>. lift is how far it
  * stands off the page: 1 floats, 0.5 is stuck down. */
-export function sticker(name: string, lift = 1) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 124 124" width="248" height="248"><defs><filter id="cut" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="edge"/><feFlood flood-color="#ffffff"/><feComposite in2="edge" operator="in" result="border"/><feGaussianBlur in="edge" stdDeviation="${3.5 * lift}"/><feOffset dy="${4 * lift}" result="blur"/><feFlood flood-color="#000000" flood-opacity="${0.45 * lift}"/><feComposite in2="blur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#cut)">${art[name]}</g></svg>`;
+export function sticker(name: string, lift = 1, sheet = art) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 124 124" width="248" height="248"><defs><filter id="cut" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="edge"/><feFlood flood-color="#ffffff"/><feComposite in2="edge" operator="in" result="border"/><feGaussianBlur in="edge" stdDeviation="${3.5 * lift}"/><feOffset dy="${4 * lift}" result="blur"/><feFlood flood-color="#000000" flood-opacity="${0.45 * lift}"/><feComposite in2="blur" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#cut)">${sheet[name]}</g></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
@@ -52,6 +52,7 @@ type Props = {
   look?: "shapes" | "stickers";
   /** Which stickers to use, by name from the sheet; all of them by default. */
   stickers?: string[];
+  sheet?: Record<string, string>;
   /** How many pieces there are, as a share of the screen they would cover packed side by side, 0 to 1. */
   fill?: number;
   /** A sticker's size as a share of the screen's shorter side (stickers only). */
@@ -130,7 +131,7 @@ void main() { o = texture(uAtlas, vUv); }`;
  * rests, shoves what it meets along, raises waves and throws plumes. It's a particle fluid (double density
  * relaxation): each piece is pushed out of crowded spots by its neighbours, so it flows and levels like water.
  */
-export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 0.3, size = 0.085, color = "#ffffff", className = "" }: Props) {
+export function StickerFlood({ look = "shapes", sheet = art, stickers = Object.keys(sheet), fill = 0.3, size = 0.085, color = "#ffffff", className = "" }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const names = stickers.join(",");
@@ -142,7 +143,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
     if (!gl) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const useStickers = look === "stickers";
-    const list = names.split(",").filter((n) => stickerNames.includes(n));
+    const list = names.split(",").filter((n) => Object.hasOwn(sheet, n));
     if (useStickers && !list.length) return;
 
     const compile = (type: number, src: string) => {
@@ -190,7 +191,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       ? list.map((name) => {
           const img = new Image();
           img.decoding = "async";
-          img.src = sticker(name, 0.7);
+          img.src = sticker(name, 0.7, sheet);
           return img;
         })
       : [];
@@ -777,7 +778,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [look, names, fill, size, color]);
+  }, [look, names, fill, size, color, sheet]);
 
   return (
     <div ref={box} className={className} aria-hidden="true">
