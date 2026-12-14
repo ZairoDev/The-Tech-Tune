@@ -1,82 +1,186 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowDown, ArrowRight, ArrowUpRight, Layers, Target, Video, X } from "lucide-react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { SITE } from "@/lib/site";
-import { collage, formats, frames } from "./content-creation-content";
+import { WaveMark } from "./art";
+import { explorerPosts, galleryPosts, type Post } from "./content-creation-content";
+import { CampaignHero } from "./campaign-hero";
+import { CampaignPost, PlatformLogo } from "./campaign-post";
 import { Reveal } from "./interactions";
 import { StudioShell } from "./shell";
-import { StudioShot } from "./shot";
 
-const mailto = `${SITE.emailHref}?subject=Content%20with%20The%20Tech%20Tune&body=Hi%20The%20Tech%20Tune%2C%0A%0AI%E2%80%99d%20like%20help%20with%20content.%0A%0AWhat%20we%20need%20written%3A%0A`;
+const StickerFlood = dynamic(() => import("@/components/ui/sticker-flood"), { ssr: false });
+
+const mailto = `${SITE.emailHref}?subject=${encodeURIComponent("Content campaign with The Tech Tune")}&body=${encodeURIComponent("Hi The Tech Tune,\n\nHere’s what we’re planning to launch:\n\nOur audience:\n\nOur goals and timing:\n")}`;
+
+const header = {
+  links: [
+    { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#services" },
+    { label: "Content creation", href: "/cc" },
+    { label: "CRM", href: "/crm" },
+    { label: "eCommerce", href: "/ecom" },
+    { label: "About", href: "/#about" },
+  ],
+  currentPath: "/cc",
+  actionLabel: "Start a project",
+};
+
+const process = [
+  { title: "Strategy", description: "Define the goal, the audience and the right platform ideas.", Icon: Target },
+  { title: "Production", description: "Create original content tailored to each feed.", Icon: Video },
+  { title: "Publishing assets", description: "Deliver final assets, formats and copy ready to go live.", Icon: Layers },
+];
 
 export default function ContentCreationPage() {
+  const [platform, setPlatform] = useState<Post["id"]>("instagram");
+  const selected = explorerPosts.findIndex(post => post.id === platform);
+  const [brief, setBrief] = useState<Post>(explorerPosts[0]);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const active = explorerPosts[selected];
+
+  function openBrief(concept: Post) {
+    setBrief(concept);
+    dialog.current?.showModal();
+  }
+
+  function handleTabKeys(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % explorerPosts.length; break;
+      case "ArrowLeft": next = (index + explorerPosts.length - 1) % explorerPosts.length; break;
+      case "Home": next = 0; break;
+      case "End": next = explorerPosts.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setPlatform(explorerPosts[next].id);
+    tabs.current[next]?.focus();
+  }
+
   return (
-    <StudioShell className="campaign-page" sharePath="/cc">
-      <section className="campaign-hero" aria-labelledby="campaign-title">
-        <div className="studio-frame campaign-collage">
-          <StudioShot className="campaign-main" still={collage.main} priority sizes="(min-width: 760px) 62vw, 100vw" />
-          <StudioShot className="campaign-top" still={collage.top} sizes="(min-width: 760px) 34vw, 100vw" />
-          <Reveal className="campaign-copy">
-            <p className="studio-hero-label"><span /> Words</p>
-            <h1 id="campaign-title">Say it so<br />they stay.</h1>
-            <p>Copy, articles and product narratives in the brand&apos;s voice, written for the page they actually live on.</p>
-            <a className="studio-button studio-button-coral" href={mailto}>Start with the words <ArrowUpRight aria-hidden="true" size={19} /></a>
-          </Reveal>
-          <StudioShot className="campaign-phone" still={collage.phone} sizes="220px" />
-        </div>
-        <p className="studio-frame campaign-credit">Stills from Cords Craft and Vacation Saga. The service is the writing that sits with work like this.</p>
-      </section>
+    <StudioShell className="cc-page" sharePath="/cc" header={header}>
+      <CampaignHero platform={platform} onSelect={setPlatform} />
 
-      <section className="campaign-statement studio-section" aria-labelledby="campaign-statement-title">
-        <div className="studio-frame studio-about-grid">
-          <h2 id="campaign-statement-title">Custom to<br />the business.</h2>
-          <p>Good copy removes a doubt. It says what you offer, who it is for, and what to do next, without sounding like a template.</p>
-        </div>
-      </section>
-
-      <section className="campaign-formats studio-section" aria-labelledby="campaign-formats-title">
+      <div className="studio-signal-strip cc-signal">
         <div className="studio-frame">
-          <h2 id="campaign-formats-title">Pick a<br />format.</h2>
-          <div className="campaign-mosaic">
-            {formats.map((format) => (
-              <a key={format.href} href={format.href}>
-                <h3>{format.title}</h3>
-                <p>{format.copy}</p>
-                <span>Open <ArrowUpRight aria-hidden="true" size={16} /></span>
-              </a>
+          <WaveMark />
+          <p>Find your platform.</p>
+          <span>Original ideas for seven feeds, from YouTube to Pinterest.</span>
+          <a href="#platforms" aria-label="Explore the platforms"><ArrowDown size={20} aria-hidden="true" /></a>
+        </div>
+      </div>
+
+      <section id="platforms" className="studio-section cc-section" aria-labelledby="cc-platforms">
+        <div className="studio-frame">
+          <div className="studio-section-intro cc-intro">
+            <h2 id="cc-platforms">What works where.</h2>
+            <p>Different platforms reward different formats, stories and styles. Here’s an idea for each feed.</p>
+          </div>
+          <div className="cc-tabs" role="tablist" aria-label="Content platforms">
+            {explorerPosts.map(({ id, platform }, index) => (
+              <button key={id} id={`cc-tab-${id}`} ref={(node) => { tabs.current[index] = node; }}
+                type="button" role="tab" aria-controls={`cc-panel-${id}`} aria-selected={index === selected}
+                tabIndex={index === selected ? 0 : -1} onClick={() => setPlatform(id)}
+                onKeyDown={(event) => handleTabKeys(event, index)}>
+                <PlatformLogo id={id} /> {platform}
+              </button>
             ))}
-            <StudioShot className="campaign-cities" still={collage.cities} sizes="(min-width: 760px) 30vw, 100vw" />
+          </div>
+          {explorerPosts.map((concept) => (
+            <div className="cc-panel" key={concept.id} role="tabpanel" id={`cc-panel-${concept.id}`}
+              aria-labelledby={`cc-tab-${concept.id}`} hidden={concept !== active}>
+              {concept === active && (
+                <>
+                  <div className={`cc-feature cc-tone-${concept.id}`}>
+                    <CampaignPost post={concept} featured onOpen={() => openBrief(concept)} />
+                  </div>
+                  <div className="cc-panel-copy">
+                    <p className="cc-platform-name"><PlatformLogo id={concept.id} /> {concept.platform}</p>
+                    <h3>{concept.title}</h3>
+                    <p>{concept.description}</p>
+                    <dl>
+                      <div><dt>Goal</dt><dd>{concept.goal}</dd></div>
+                      <div><dt>Format</dt><dd>{concept.format}</dd></div>
+                      <div><dt>Idea</dt><dd>{concept.idea}</dd></div>
+                    </dl>
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="studio-section cc-section cc-ideas" aria-labelledby="cc-ideas">
+        <div className="studio-frame">
+          <div className="studio-section-intro cc-intro">
+            <h2 id="cc-ideas">Ideas for every feed.</h2>
+            <p>Six more concepts for different brands and goals, from discovery to sales to community.</p>
+          </div>
+          <div className="cc-card-grid">
+            {galleryPosts.map((concept, index) => (
+              <Reveal key={concept.id} className="cc-card-reveal" delay={(index % 3) * .07}>
+                <article className={`cc-card cc-tone-${concept.id}`}>
+                  <p className="cc-platform-name"><PlatformLogo id={concept.id} /> {concept.platform}</p>
+                  <h3>{concept.title}</h3>
+                  <p>{concept.description}</p>
+                  <CampaignPost post={concept} onOpen={() => openBrief(concept)} />
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="campaign-frames studio-section" aria-labelledby="campaign-frames-title">
+      <section className="studio-section cc-section cc-process" aria-labelledby="cc-process">
         <div className="studio-frame">
-          <div className="studio-section-intro">
-            <h2 id="campaign-frames-title">A frame<br />for the line.</h2>
-            <p>Social and campaign crops, square on purpose. No counts, no fake applause.</p>
+          <div className="studio-section-intro cc-intro">
+            <h2 id="cc-process">From idea to publish.</h2>
+            <p>We take your campaign from the first brief to finished assets for each feed.</p>
           </div>
-          <ul>
-            {frames.map((frame) => (
-              <li key={frame.label}>
-                <StudioShot className="campaign-frame" still={frame.still} sizes="(min-width: 760px) 28vw, 100vw" />
-                <p className="campaign-frame-label">{frame.label}</p>
-                <p>{frame.caption}</p>
+          <ol>
+            {process.map(({ title, description, Icon }, index) => (
+              <li key={title}>
+                <Reveal className="cc-step" delay={index * .08}>
+                  <span className="cc-step-icon"><Icon size={22} aria-hidden="true" /></span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </Reveal>
+                {index < process.length - 1 && <ArrowRight className="cc-step-arrow" size={22} aria-hidden="true" />}
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section id="contact" className="studio-contact studio-section" aria-labelledby="campaign-close-title">
+      <section id="contact" className="studio-contact studio-section cc-section cc-contact" aria-labelledby="cc-contact">
+        <StickerFlood className="cc-sticker-flood" look="stickers" fill={0.24} size={0.135} />
         <div className="studio-frame studio-contact-grid">
-          <h2 id="campaign-close-title">Bring the brief.<br />We&apos;ll find the voice.</h2>
+          <h2 id="cc-contact">What are you<br />planning to launch?</h2>
           <div className="studio-contact-aside">
-            <p>A page, a product, or a run of posts. Tell us which.</p>
-            <a className="studio-button studio-button-ink" href={mailto}>Start with the words <ArrowUpRight aria-hidden="true" size={22} /></a>
+            <p>Tell us about your brand, your goals and the content you need. We’ll help you turn it into a campaign.</p>
+            <a className="studio-button studio-button-ink" href={mailto}>Tell us about your project <ArrowUpRight size={19} aria-hidden="true" /></a>
           </div>
         </div>
       </section>
+
+      <dialog className="cc-brief" ref={dialog} aria-labelledby="cc-brief-title">
+        <div className="cc-brief-inner">
+          <form method="dialog">
+            <button type="submit" className="cc-brief-close" aria-label="Close creative brief"><X size={22} aria-hidden="true" /></button>
+          </form>
+          <p className="studio-hero-label"><PlatformLogo id={brief.id} /> {brief.platform} creative brief</p>
+          <h2 id="cc-brief-title">{brief.title}</h2>
+          <p>{brief.description}</p>
+          <ol>{brief.beats.map((beat) => <li key={beat}>{beat}</li>)}</ol>
+          <a className="studio-button studio-button-coral" href="#contact" onClick={() => dialog.current?.close()}>
+            Plan a campaign <ArrowUpRight size={19} aria-hidden="true" />
+          </a>
+        </div>
+      </dialog>
     </StudioShell>
   );
 }

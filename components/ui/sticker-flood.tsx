@@ -239,7 +239,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
     let crowd = new Float32Array(0);
     let age = new Float32Array(0); // steps since a piece was poured in
     let leaving = new Float32Array(0);
-    let laneOf = new Float32Array(0); // the angle of the line a recycled piece leaves the pointer along
+    let laneOf = new Float32Array(0); // the angle of the line a recycled piece leaves the pointer along // steps left before a recycled piece reappears at the pointer (0: not leaving)
     let bx = new Float32Array(0); // scratch for the viscosity pass
     let by = new Float32Array(0);
     let draw = new Float32Array(0);
@@ -672,7 +672,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       raf = requestAnimationFrame(frame);
     };
     const wake = () => {
-      if (running || !visible || disposed || !ready) return;
+      if (reduced || running || !visible || disposed || !ready) return;
       running = true;
       calm = 0;
       then = performance.now();
@@ -711,6 +711,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
     host.addEventListener("pointerdown", onDown);
     host.addEventListener("pointerleave", onLeave);
     host.addEventListener("pointerup", onUp);
+    host.addEventListener("pointercancel", onLeave);
 
     // The pour starts the first time the screen is well in view, as you arrive at it.
     const io = new IntersectionObserver(
@@ -767,6 +768,7 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
       host.removeEventListener("pointerdown", onDown);
       host.removeEventListener("pointerleave", onLeave);
       host.removeEventListener("pointerup", onUp);
+      host.removeEventListener("pointercancel", onLeave);
       gl.deleteTexture(atlas);
       gl.deleteBuffer(corners);
       gl.deleteBuffer(itemBuf);
@@ -778,8 +780,8 @@ export function StickerFlood({ look = "shapes", stickers = stickerNames, fill = 
   }, [look, names, fill, size, color]);
 
   return (
-    <div ref={box} className={`relative h-svh w-full touch-none overflow-hidden select-none ${className}`}>
-      <canvas ref={canvas} role="img" aria-label="A liquid of small pieces that pours in and flows like water" className="absolute inset-0 size-full" />
+    <div ref={box} className={className} aria-hidden="true">
+      <canvas ref={canvas} />
     </div>
   );
 }

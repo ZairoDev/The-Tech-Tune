@@ -42,7 +42,7 @@ export function FloatingArtwork({ children }: { children: ReactNode }) {
   );
 }
 
-export function MobileNav({ links = studioLinks }: { links?: readonly { label: string; href: string }[] }) {
+export function MobileNav({ links = studioLinks, currentPath }: { links?: readonly { label: string; href: string }[]; currentPath?: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const toggle = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
@@ -66,7 +66,7 @@ export function MobileNav({ links = studioLinks }: { links?: readonly { label: s
       <summary ref={(node) => { toggle.current = node; }}><Menu size={20} aria-hidden="true" /> Menu</summary>
       {open ? (
         <nav aria-label="Mobile navigation">
-          {links.map((link) => <a key={link.label} href={link.href} onClick={close}>{link.label}<ArrowUpRight size={19} aria-hidden="true" /></a>)}
+          {links.map((link) => <a key={link.label} href={link.href} aria-current={link.href === currentPath ? "page" : undefined} onClick={close}>{link.label}<ArrowUpRight size={19} aria-hidden="true" /></a>)}
         </nav>
       ) : null}
     </details>

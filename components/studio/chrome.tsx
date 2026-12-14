@@ -22,18 +22,29 @@ function studioNav(atHome: boolean, contactHref: string) {
   }));
 }
 
-export function StudioHeader({ contactHref = "#contact", atHome = true }: { contactHref?: string; atHome?: boolean }) {
-  const links = studioNav(atHome, contactHref);
+export function StudioHeader({
+  contactHref = "#contact",
+  atHome = true,
+  links = studioNav(atHome, contactHref),
+  currentPath,
+  actionLabel = "Let’s Talk",
+}: {
+  contactHref?: string;
+  atHome?: boolean;
+  links?: readonly { label: string; href: string }[];
+  currentPath?: string;
+  actionLabel?: string;
+}) {
   return (
     <header className="studio-header studio-frame">
       <StudioBrand />
       <nav className="studio-desktop-nav" aria-label="Main navigation">
-        {links.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
+        {links.map((link) => <a key={link.label} href={link.href} aria-current={link.href === currentPath ? "page" : undefined}>{link.label}</a>)}
       </nav>
       <a className="studio-button studio-header-cta" href={contactHref}>
-        Let&apos;s Talk <ArrowUpRight aria-hidden="true" size={17} />
+        {actionLabel} <ArrowUpRight aria-hidden="true" size={17} />
       </a>
-      <MobileNav links={links} />
+      <MobileNav links={links} currentPath={currentPath} />
     </header>
   );
 }
