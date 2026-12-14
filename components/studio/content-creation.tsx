@@ -29,7 +29,7 @@ const header = {
   actionLabel: "Start a project",
 };
 
-const process = [
+const productionSteps = [
   { title: "Strategy", description: "Define the goal, the audience and the right platform ideas.", Icon: Target },
   { title: "Production", description: "Create original content tailored to each feed.", Icon: Video },
   { title: "Publishing assets", description: "Deliver final assets, formats and copy ready to go live.", Icon: Layers },
@@ -158,13 +158,13 @@ export default function ContentCreationPage() {
             <p>We take your campaign from the first brief to finished assets for each feed.</p>
           </div>
           <ol>
-            {process.map(({ title, description, Icon }, index) => (
+            {productionSteps.map(({ title, description, Icon }, index) => (
               <li key={title}>
                 <Reveal className="cc-step" delay={index * .08}>
                   <span className="cc-step-icon"><Icon size={22} aria-hidden="true" /></span>
                   <div><h3>{title}</h3><p>{description}</p></div>
                 </Reveal>
-                {index < process.length - 1 && <ArrowRight className="cc-step-arrow" size={22} aria-hidden="true" />}
+                {index < productionSteps.length - 1 && <ArrowRight className="cc-step-arrow" size={22} aria-hidden="true" />}
               </li>
             ))}
           </ol>
