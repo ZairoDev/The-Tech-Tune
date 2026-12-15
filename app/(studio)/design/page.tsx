@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import DesignPage from "@/components/studio/design";
 import "./design.css";
+import "./canvas.css";
+import "./comparison.css";
+import "./responsive.css";
 
-const description = "Brand identity, interface design and art direction, from a wire you can try to a screen you can ship. By The Tech Tune.";
+const description =
+  "Brand identity, interface design and art direction, from first sketches to interactive prototypes and launch-ready assets. By The Tech Tune.";
 
 export const metadata: Metadata = {
   title: "Digital design — The Tech Tune",
@@ -12,12 +16,12 @@ export const metadata: Metadata = {
     type: "website",
     url: "/design",
     siteName: "The Tech Tune",
-    title: "Sketch it. Then ship it.",
+    title: "Design people remember.",
     description,
   },
-  twitter: { card: "summary_large_image", title: "Sketch it. Then ship it.", description },
+  twitter: { card: "summary_large_image", title: "Design people remember.", description },
 };
 
 export default function Page() {
-  return <DesignPage />;
+  return <DesignPage/>;
 }

@@ -185,6 +185,8 @@ export function StickerFlood({ look = "shapes", sheet = art, stickers = Object.k
 
     // The sticker atlas: the cut-out stickers drawn into one texture once they've loaded.
     const atlas = gl.createTexture()!;
+    // A stride of seven would skip designs on sheets with a multiple of seven tiles.
+    const stride = list.length % 7 === 0 ? 1 : 7;
     const gridCols = Math.max(1, Math.ceil(Math.sqrt(list.length)));
     const gridRows = Math.max(1, Math.ceil(list.length / gridCols));
     const images = useStickers
@@ -326,7 +328,7 @@ export function StickerFlood({ look = "shapes", sheet = art, stickers = Object.k
         // The shapes come out in order, crosses first, then squares, circles and triangles, so they end up in bands:
         // the first poured travel furthest, out to the edges.
         const f = i / n;
-        kind[i] = useStickers ? (i * 7) % list.length : f < 0.22 ? 3 : f < 0.46 ? 1 : f < 0.73 ? 0 : 2;
+        kind[i] = useStickers ? (i * stride) % list.length : f < 0.22 ? 3 : f < 0.46 ? 1 : f < 0.73 ? 0 : 2;
       }
       if (reduced) {
         // Already pooled on the floor.

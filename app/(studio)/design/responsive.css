@@ -1,0 +1,1113 @@
+.voyage {
+  --fold: 0;
+  background: var(--lime);
+  color: var(--ink);
+}
+.voy-track {
+  height: 310svh;
+}
+.voy-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.voy-art {
+  --tablet: 0;
+  --desktop: 0;
+  --intro: calc(1 - var(--fold));
+  --phone: min(40cqh, 34cqw);
+  --pad: min(94cqh, 58cqw);
+  --wide: min(133cqh, 85cqw);
+  --frame-width: calc(
+    var(--phone) + (var(--pad) - var(--phone)) * var(--tablet) + (var(--wide) - var(--pad)) * var(--desktop)
+  );
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+}
+
+.voy-studio,
+.voy-bloom,
+.voy-ground {
+  position: absolute;
+  pointer-events: none;
+}
+.voy-studio {
+  inset: 0;
+  background: var(--paper);
+  clip-path: inset(calc(100% * (1 - var(--desktop))) 0 0);
+}
+.voy-bloom {
+  width: min(82cqh, 75cqw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 49%;
+  opacity: calc(1 - var(--tablet));
+  transform: translate(-50%, -50%) rotate(calc(55deg * var(--fold) + 40deg * var(--tablet)))
+    scale(calc(0.52 + 0.48 * var(--fold) + 0.4 * var(--tablet)));
+}
+.voy-bloom i {
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  height: 55%;
+  background: var(--ink);
+  border-radius: 50%;
+  transform-origin: 50% 91%;
+}
+.voy-ground {
+  top: calc(92cqh * (1 - var(--desktop)) + (44.6cqh + min(50.3cqh, 33.32cqw)) * var(--desktop));
+  left: 50%;
+  width: calc(var(--frame-width) * (0.92 - 0.55 * var(--desktop)));
+  height: calc(5cqh - 3.6cqh * var(--desktop));
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: calc(var(--fold) * 0.38);
+  transform: translateX(-50%);
+  filter: blur(calc(1.8cqh - 1.15cqh * var(--desktop)));
+}
+.voy-beach {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: circle(calc(125vmax * (1 - var(--fold))) at 73% 51%);
+}
+.voy-art .voy-beach img {
+  width: 100% !important;
+  object-position: left center;
+  transform-origin: left center;
+  transform: scale(calc(1.32 + 0.14 * var(--fold)));
+}
+.voy-copy {
+  position: absolute;
+  top: 47%;
+  translate: calc(-18vw * var(--fold)) -50%;
+  opacity: clamp(0, 1 - var(--fold) * 2.4, 1);
+  left: var(--studio-gutter);
+  pointer-events: none;
+}
+.voy-copy h2 {
+  font-size: min(7.85cqw, 17.8cqh);
+  font-weight: 800;
+  letter-spacing: -0.069em;
+  line-height: 0.88;
+  text-wrap: initial;
+}
+.voy-copy p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 5cqh;
+}
+.voy-copy svg {
+  width: 20px;
+  height: 20px;
+}
+.voy-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  width: var(--phone);
+}
+.voy-measure + .voy-measure {
+  width: var(--pad);
+}
+.voy-measure + .voy-measure + .voy-measure {
+  width: var(--wide);
+}
+.voy-device {
+  --radius: calc(min(6cqh, 10cqw) * (1 - var(--tablet)) + 22px * var(--tablet) - 13px * var(--desktop));
+  --rim: calc(clamp(5px, 1cqh, 10px) + 1.2cqh * var(--tablet) - 0.75cqh * var(--desktop));
+  --stand: clamp(0, (var(--desktop) - 0.34) * 1.52, 1);
+  --handheld: clamp(0, 1 - var(--desktop) * 2, 1);
+  position: absolute;
+  left: calc(50% + 23% * var(--intro));
+  top: calc(51% - 6% * var(--stand));
+  width: var(--frame-width);
+  --phone-h: min(81cqh, 70cqw);
+  --pad-h: min(72cqh, 44cqw);
+  --wide-h: min(74cqh, 49cqw);
+  height: calc(
+    var(--phone-h) + (var(--pad-h) - var(--phone-h)) * var(--tablet) + (var(--wide-h) - var(--pad-h)) *
+      var(--desktop)
+  );
+  --metal: color-mix(in srgb, var(--white) 70%, var(--ink));
+  --finish: color-mix(in srgb, var(--lime) calc(100% * (1 - var(--tablet))), var(--metal));
+  --depth: clamp(10px, 2.9cqh, 26px);
+  --turn: calc(4 * var(--tablet) * (1 - var(--tablet)));
+  --lift: calc(4 * var(--desktop) * (1 - var(--desktop)));
+  --yaw: calc(-22deg + 7deg * var(--tablet) + 15deg * var(--desktop) + 12deg * var(--turn));
+  --roll: calc(-16deg + 7deg * var(--intro) + 20deg * var(--tablet) - 4deg * var(--desktop));
+  --pitch: calc(22deg - 16deg * var(--tablet) - 6deg * var(--desktop));
+  --tilt: calc(1 - var(--desktop));
+  border: var(--rim) solid transparent;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) perspective(max(1400px, 145cqw)) rotateZ(var(--roll))
+    rotateY(calc(var(--yaw) + var(--cursor-x, 0) * 8deg * var(--tilt)))
+    rotateX(calc(var(--pitch) - var(--cursor-y, 0) * 7deg * var(--tilt)))
+    scale(calc(1 - 0.085 * var(--turn) - 0.06 * var(--lift)));
+}
+.voy-shell,
+.voy-shell > i {
+  position: absolute;
+  inset: calc(-1 * var(--rim));
+  border-radius: inherit;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.voy-shell > i {
+  inset: 0;
+  background: color-mix(in srgb, var(--finish) 66%, var(--ink));
+  border: 1px solid var(--finish);
+  border-left-color: color-mix(in srgb, var(--finish) 76%, var(--ink));
+  border-bottom-color: color-mix(in srgb, var(--finish) 40%, var(--ink));
+}
+.voy-shell > i:first-child,
+.voy-shell > i:nth-child(15) {
+  border-color: var(--white);
+}
+.voy-rail,
+.voy-port {
+  position: absolute;
+  background: color-mix(in srgb, var(--finish) 78%, var(--ink));
+  border: 1px solid var(--finish);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+}
+.voy-rail {
+  top: var(--radius);
+  bottom: var(--radius);
+  width: var(--depth);
+  transform-origin: left;
+  transform: translateX(-0.6px) rotateY(90deg);
+  flex-direction: column;
+  padding-bottom: min(28cqw, 18cqh);
+}
+.voy-rail i {
+  width: 55%;
+  height: 14%;
+  background: var(--finish);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  opacity: calc(1 - var(--tablet));
+}
+.voy-port {
+  left: var(--radius);
+  right: var(--radius);
+  bottom: 0;
+  height: var(--depth);
+  transform-origin: bottom;
+  transform: translateY(0.6px) rotateX(90deg);
+}
+.voy-port i,
+.voy-port b {
+  width: 23%;
+  height: 39%;
+  background: var(--ink);
+  border-radius: 6px;
+  opacity: var(--handheld);
+}
+.voy-port i {
+  background: transparent;
+  border-top: 4px dotted var(--ink);
+  height: 0;
+}
+.voy-hardware {
+  background: var(--ink);
+  pointer-events: none;
+  position: absolute;
+  inset: calc(-1 * var(--rim));
+  border-radius: inherit;
+  border: 1px solid var(--ink);
+  outline: 2px solid var(--finish);
+  outline-offset: -2px;
+}
+.voy-hardware::before,
+.voy-hardware::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 2px solid var(--ink);
+  opacity: 0.54;
+}
+.voy-hardware::after {
+  inset: 2px;
+  border-color: var(--studio-base) transparent;
+  opacity: 0.32;
+  clip-path: polygon(0 0, 35% 0, 93% 100%, 55% 100%);
+}
+.voy-key {
+  position: absolute;
+  width: 4px;
+  height: 9%;
+  top: 19%;
+  left: -4px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  border-radius: 2px 0 0 2px;
+  opacity: calc(var(--tablet) * var(--handheld));
+}
+.voy-key:nth-last-child(4) {
+  height: 4%;
+}
+.voy-key:nth-last-child(3) {
+  top: 28%;
+}
+.voy-key:nth-last-child(2) {
+  top: 39%;
+}
+.voy-key:last-child {
+  left: auto;
+  right: -4px;
+  top: 31%;
+  height: 15%;
+  rotate: 180deg;
+  opacity: calc(1 - var(--tablet));
+}
+.voy-device[data-mode="Tablet"] .voy-key {
+  left: 10%;
+  top: -4px;
+  width: 7%;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+}
+.voy-device[data-mode="Tablet"] .voy-key:nth-last-child(3) {
+  left: 18%;
+}
+.voy-device[data-mode="Tablet"] .voy-key:nth-last-child(2) {
+  display: none;
+}
+.voy-lens,
+.voy-island::after {
+  position: absolute;
+  top: calc(var(--rim) / 2 - 1px);
+  left: 50%;
+  width: clamp(3px, 0.78cqh, 7px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--white);
+  opacity: calc(0.42 * var(--tablet));
+}
+.voy-base {
+  position: absolute;
+  top: 99%;
+  left: 37%;
+  width: 26%;
+  height: 19%;
+  transform-origin: top;
+  transform: scaleY(var(--stand));
+  opacity: var(--stand);
+}
+.voy-site {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  background: var(--cream);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: max(1px, calc(var(--radius) - var(--rim)));
+}
+.voy-site::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  bottom: 1.1cqh;
+  left: 50%;
+  translate: -50% 0;
+  height: clamp(2px, 0.74cqh, 5px);
+  width: min(36cqw, 28cqh);
+  border-radius: 22px;
+  background: var(--cream);
+  opacity: var(--handheld);
+}
+.voy-chrome {
+  background: var(--paper);
+  pointer-events: none;
+  font-weight: 800;
+  line-height: 1;
+}
+.voy-status,
+.voy-browser,
+.voy-browser div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.voy-status {
+  background: var(--cream);
+  padding: 0 7cqw;
+  height: 7cqh;
+  font-size: min(4.6cqw, 2.8cqh);
+}
+.voy-site .voy-status svg {
+  width: 5.2em;
+  height: auto;
+}
+.voy-status > span {
+  padding-left: 4cqw;
+}
+.voy-island {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--ink);
+  width: 30%;
+  height: 4.3cqh;
+  border-radius: 22px;
+}
+.voy-island::after {
+  content: "";
+  left: 89%;
+  top: 50%;
+  width: 2.5cqw;
+  opacity: 0.35;
+}
+.voy-device[data-mode="Phone"] :is(.voy-status span span, .voy-browser),
+.voy-device[data-mode="Desktop"] .voy-status,
+.voy-device[data-mode="Tablet"] :is(.voy-island, .voy-lights) {
+  display: none;
+}
+.voy-device[data-mode="Tablet"] .voy-status {
+  height: 5cqh;
+  font-size: min(2.2cqw, 2.5cqh);
+  padding-inline: 3cqw;
+  background: inherit;
+}
+.voy-device[data-mode="Tablet"] .voy-status > span {
+  padding: 0;
+}
+.voy-status span span {
+  margin-left: 0.7em;
+}
+.voy-browser {
+  position: relative;
+  padding: 0 1.8cqw;
+  height: 8cqh;
+  font-size: min(1.65cqw, 2.5cqh);
+  border-bottom: 1px solid var(--studio-base);
+}
+.voy-browser div {
+  gap: 1.3cqw;
+}
+.voy-site .voy-browser svg {
+  height: 1.22em;
+  width: 1.22em;
+}
+.voy-browser .voy-url {
+  background: var(--white);
+  width: 45%;
+  height: 65%;
+  padding-inline: 1.5cqw;
+  font-weight: 700;
+  position: absolute;
+  left: 27.5%;
+}
+.voy-url svg:first-child {
+  width: 0.85em;
+}
+.voy-lights,
+.voy-lights::after,
+.voy-lights::before {
+  display: block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.voy-lights {
+  margin-right: 3em;
+}
+.voy-lights::before,
+.voy-lights::after {
+  content: "";
+  translate: 145% 0;
+  background: var(--studio-paper);
+  border: 1px solid currentColor;
+}
+.voy-lights::after {
+  translate: 290% -100%;
+  background: var(--lime);
+}
+.voy-tools,
+.voy-tools button,
+.voy-tools [role="group"],
+.voy-size {
+  display: flex;
+  align-items: center;
+}
+.voy-device[data-mode="Phone"] .voy-status {
+  background: var(--ink);
+  color: var(--cream);
+}
+.voy-device[data-mode="Phone"] .voy-island {
+  background: color-mix(in srgb, var(--ink) 72%, black);
+  outline: 1px solid color-mix(in srgb, var(--ink) 90%, var(--cream));
+}
+.side-player {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--ink);
+  color: var(--cream);
+  --rule: color-mix(in srgb, var(--cream) 22%, var(--ink));
+}
+.side-scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0 5cqw 4cqh;
+}
+.side-scene img {
+  z-index: -1;
+  opacity: 0.72;
+  object-position: 42% 50%;
+  animation: side-shot 0.55s var(--ease);
+}
+@keyframes side-shot {
+  from {
+    opacity: 0.32;
+    transform: scale(1.04);
+  }
+}
+.side-head,
+.side-head b,
+.side-player button,
+.side-transport,
+.side-seek,
+.side-tabs,
+.side-deck {
+  display: flex;
+  align-items: center;
+}
+.side-head,
+.side-transport {
+  justify-content: space-between;
+}
+.side-head {
+  min-height: 13cqh;
+}
+.side-head b {
+  font-size: min(9cqw, 5.8cqh);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  gap: 0.26em;
+}
+.side-head b svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 3;
+  color: var(--lime);
+}
+.side-player button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  transition: color 0.35s var(--ease);
+}
+.side-player button svg:not(.side-sleeve) {
+  width: clamp(16px, 3cqw, 20px);
+  height: auto;
+}
+.side-player button:hover,
+.side-player button[aria-pressed="true"],
+.side-list button[aria-current="true"] {
+  color: var(--lime);
+}
+.side-player button:active {
+  translate: 0 2px;
+}
+.side-title {
+  display: grid;
+  gap: 1.5cqh;
+  line-height: 1.1;
+}
+.side-title span {
+  font-size: clamp(9px, 2.3cqh, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.side-title strong {
+  font-size: min(17cqw, 14cqh);
+  letter-spacing: -0.077em;
+  font-weight: 800;
+  line-height: 1;
+}
+.side-title b {
+  font-size: clamp(11px, min(5.4cqw, 3.6cqh), 20px);
+  font-weight: 700;
+}
+.side-library {
+  display: none;
+  position: absolute;
+  inset: max(44px, 13cqh) 0 0;
+  background: var(--ink);
+  padding: 0 6cqw;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: ds-enter 0.42s var(--ease);
+}
+.side-player[data-queue="true"] .side-library {
+  display: grid;
+}
+.side-player[data-queue="true"] .side-title {
+  visibility: hidden;
+}
+.side-tabs {
+  gap: 1.5em;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(11px, 3cqh, 15px);
+  font-weight: 800;
+}
+.side-tabs button[aria-pressed="true"] {
+  border-bottom: 2px solid currentColor;
+}
+.side-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.side-list p {
+  padding-top: 1em;
+  font-size: 14px;
+}
+.side-list button {
+  justify-content: start;
+  width: 100%;
+  gap: 0.85em;
+  padding-block: 2.2cqh;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-size: clamp(12px, 3.3cqh, 18px);
+  line-height: 1.2;
+}
+.side-list button span {
+  display: grid;
+  gap: 0.26em;
+}
+.side-list button small {
+  color: var(--cream);
+  text-transform: none;
+  font-size: 0.79em;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.side-list time,
+.side-list button > svg:last-child {
+  margin-left: auto;
+  font-size: 0.83em;
+  font-variant-numeric: tabular-nums;
+}
+.side-sleeve {
+  width: min(15cqw, 10cqh);
+  color: var(--ink);
+}
+.side-deck {
+  grid-column: 1/-1;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  padding: 0 5cqw 3cqh;
+  border-top: 1px solid var(--rule);
+}
+.side-player[data-queue="true"] .side-deck {
+  visibility: hidden;
+}
+.side-options {
+  display: none;
+}
+.side-save {
+  order: 1;
+}
+.side-player .side-play,
+.side-player .side-play:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.side-player .side-play:hover {
+  background: var(--cream);
+}
+.side-seek {
+  flex: 1;
+  min-width: 0;
+  gap: 1em;
+  font-weight: 700;
+  font-size: clamp(10px, 1.6cqw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+.side-seek > div {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: max(44px, 10cqh);
+  display: grid;
+  align-items: center;
+}
+.side-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(16px, 5.8cqh, 36px);
+}
+.side-wave i {
+  background: var(--cream);
+  opacity: 0.55;
+  width: 0.67%;
+}
+.side-wave i[data-played="true"] {
+  background: var(--lime);
+  opacity: 1;
+}
+.side-seek input {
+  appearance: none;
+  background: transparent;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--lime);
+}
+.side-seek input::-webkit-slider-thumb {
+  appearance: none;
+  width: 3px;
+  height: clamp(20px, 6.4cqh, 40px);
+  background: var(--lime);
+}
+.side-seek input::-moz-range-thumb {
+  width: 3px;
+  height: 6.4cqh;
+  background: var(--lime);
+  border: 0;
+}
+@container (max-width:285px) {
+  .side-wave i:nth-child(even) {
+    display: none;
+  }
+  .side-wave i {
+    width: 1.42%;
+  }
+  .side-deck {
+    padding-inline: 3cqw;
+  }
+  .side-seek {
+    margin-inline: 3cqw;
+  }
+}
+@container (max-width:187px) {
+  .side-deck {
+    padding-inline: 0;
+  }
+  .side-save {
+    position: absolute;
+    top: 0;
+    right: 28cqw;
+  }
+  .side-seek {
+    margin-inline: 5cqw;
+  }
+}
+@container (min-aspect-ratio:1.1) {
+  .side-deck {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.4cqh 3cqw calc(1.4cqh + 1.8cqh * var(--handheld));
+    gap: 2cqw;
+  }
+  .side-title strong {
+    font-size: min(11cqw, 18cqh);
+  }
+  .side-title {
+    gap: 2cqh;
+  }
+  .side-head b {
+    font-size: 6.3cqh;
+  }
+}
+@container (min-width:475px) and (min-height:315px) {
+  .side-player {
+    grid-template-columns: minmax(0, 1fr) 34%;
+  }
+  .side-player .side-head button {
+    display: none;
+  }
+  .side-player .side-library {
+    display: grid;
+    position: static;
+    padding: 0 2.3cqw;
+  }
+  .side-player[data-queue="true"] :is(.side-title, .side-deck) {
+    visibility: visible;
+  }
+  .side-list button {
+    font-size: clamp(11px, 1.85cqw, 17px);
+    gap: 0.65em;
+    padding-block: 2.55cqh;
+  }
+  .side-list button small {
+    font-size: 0.82em;
+  }
+  .side-sleeve {
+    width: min(6.4cqw, 11cqh);
+  }
+  .side-tabs {
+    min-height: 13cqh;
+    font-size: clamp(11px, 1.7cqw, 16px);
+  }
+  .side-title strong {
+    font-size: 10cqw;
+  }
+  .side-scene {
+    padding-inline: 3cqw;
+    padding-bottom: 6cqh;
+  }
+  .side-options {
+    display: flex;
+  }
+  .side-transport {
+    gap: 0.55cqw;
+  }
+}
+@container (min-width:730px) {
+  .side-player {
+    grid-template-columns: minmax(0, 1fr) 32%;
+  }
+  .side-transport {
+    gap: 1cqw;
+  }
+  .side-deck {
+    padding-block: 2.6cqh;
+  }
+  .side-head b {
+    font-size: 6.6cqh;
+  }
+}
+@container (max-width:410px) and (min-aspect-ratio:1.1) {
+  .side-seek span {
+    display: none;
+  }
+  .side-deck {
+    padding-inline: 1.5cqw;
+  }
+}
+@container (max-height:255px) {
+  .side-title span {
+    display: none;
+  }
+  .side-title strong {
+    font-size: 13cqh;
+  }
+  .side-title {
+    gap: 1cqh;
+  }
+  .side-deck {
+    padding-block: 0;
+  }
+  .side-library {
+    padding-inline: 4cqw;
+  }
+  .side-list {
+    display: flex;
+    gap: 2cqw;
+  }
+  .side-list button {
+    flex-direction: column;
+    gap: 1cqh;
+    font-size: 10px;
+    padding: 0;
+    justify-content: center;
+  }
+  .side-list small,
+  .side-list time,
+  .side-list button > svg:last-child {
+    display: none;
+  }
+  .side-sleeve {
+    width: min(8cqw, 12cqh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-scene img,
+  .side-library {
+    animation: none;
+  }
+}
+.voy-edge {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--rim));
+  translate: 50% -50%;
+  width: 46px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  opacity: clamp(0, var(--fold) * 4 - 3, 1);
+}
+.voy-edge::before {
+  content: "";
+  position: absolute;
+  width: 29px;
+  height: 40px;
+  background: var(--ink);
+  border: 1px solid var(--lime);
+}
+.voy-edge svg {
+  position: relative;
+  width: 16px;
+}
+.voy-edge:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.voy-edge:hover::before,
+.voy-edge:active::before {
+  background: var(--lime);
+}
+.voy-edge:hover,
+.voy-edge:active {
+  color: var(--ink);
+}
+.voy-tools {
+  justify-content: space-between;
+  gap: 14px;
+  min-height: clamp(82px, 11svh, 120px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.voy-tools button {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 clamp(10px, 1.4vw, 22px);
+  justify-content: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.voy-tools button:hover {
+  background: var(--cream);
+}
+.voy-tools button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+.voy-tools .voy-replay {
+  justify-self: end;
+}
+.voy-size {
+  align-items: start;
+  flex-direction: column;
+  line-height: 1.2;
+  font-weight: 700;
+  font-size: 14px;
+}
+.voy-size b {
+  font-size: clamp(24px, 2.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .voy-bloom {
+    width: min(96cqw, 65cqh);
+    top: 53%;
+  }
+  .voy-ground {
+    top: calc(
+      54cqh + min(55cqw, 29.5cqh) * (1 - var(--tablet)) + min(45cqw, 29.5cqh) * (var(--tablet) - var(--desktop)) +
+        (min(38cqw, 34cqh) - 3.5cqh) * var(--desktop)
+    );
+  }
+  .voy-device {
+    --roll: calc(-14deg + 6deg * var(--intro) + 16deg * var(--tablet) - 2deg * var(--desktop));
+  }
+  .voy-track {
+    height: 270svh;
+  }
+  .voy-art {
+    --phone: min(56cqw, 31cqh);
+    --pad: 70cqw;
+    --wide: 85cqw;
+  }
+  .voy-device {
+    margin-top: calc(4cqh * var(--fold));
+    left: calc(50% + 10% * var(--intro));
+    top: calc(50% + 14% * var(--intro) - 3% * var(--stand));
+    --phone-h: min(110cqw, 59cqh);
+    --pad-h: min(90cqw, 59cqh);
+    --wide-h: min(56cqw, 50cqh);
+    --rim: calc(5px + 5px * var(--tablet) - 5px * var(--desktop));
+  }
+  .voy-copy {
+    top: 4%;
+    translate: calc(-16vw * var(--fold)) 0;
+  }
+  .voy-copy h2 {
+    font-size: min(10.45cqw, 7.2cqh);
+  }
+  .voy-copy p {
+    margin-top: 1.8cqh;
+  }
+  .voy-art .voy-beach img {
+    width: 100cqh !important;
+    height: 100cqw !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform-origin: center;
+    transform: translate(-50%, -40%) rotate(90deg) scale(calc(1.24 + 0.16 * var(--fold)));
+    object-position: left center;
+  }
+}
+@media (max-width: 760px) {
+  .voy-tools {
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding-block: 8px;
+  }
+  .voy-size {
+    flex-direction: row;
+    gap: 14px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .voy-tools [role="group"] {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  .voy-tools button {
+    font-size: 14px;
+    gap: 5px;
+    padding-inline: 7px;
+    min-height: 44px;
+  }
+  .voy-replay span {
+    display: none;
+  }
+  .voy-tools button svg {
+    width: 16px;
+  }
+  .voy-edge {
+    height: 48px;
+    width: 44px;
+  }
+}
+@media (max-height: 620px) {
+  .voy-track {
+    height: 170svh;
+    min-height: 900px;
+  }
+  .voy-pin {
+    position: sticky;
+    height: 630px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voy-track {
+    height: auto;
+  }
+  .voy-pin {
+    position: relative;
+    min-height: 630px;
+    --fold: 1 !important;
+  }
+  .voy-beach,
+  .voy-bloom,
+  .voy-ground,
+  .voy-copy p {
+    display: none;
+  }
+  .voy-copy {
+    top: 1%;
+    opacity: 1;
+    translate: 0 0;
+  }
+  .voy-copy h2 {
+    font-size: min(5vw, 6cqh);
+    line-height: 1.1;
+  }
+  .voy-copy br {
+    display: none;
+  }
+  .voy-device {
+    margin-top: 0;
+    transform: translate(-50%, -50%);
+    top: 55%;
+  }
+}
+
+@media (max-width: 365px) {
+  .voy-size span {
+    font-size: 12px;
+  }
+  .voy-tools button {
+    font-size: 13px;
+    gap: 3px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 4/5) {
+  .voy-copy p {
+    display: none;
+  }
+}
+
+.voy-site {
+  transform: translateZ(0.5px);
+}
+.voy-edge {
+  transform: translateZ(2px);
+}
+.voy-site::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--white);
+  opacity: 0.038;
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 91% 100%);
+  translate: calc(-12% * var(--tablet) + 13% * var(--desktop) + 10% * var(--cursor-x, 0)) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voy-chrome {
+    overflow: hidden;
+  }
+  .voy-browser {
+    height: calc(8cqh * var(--tablet));
+    overflow: hidden;
+  }
+  .voy-status {
+    height: calc((7cqh - 2cqh * var(--tablet)) * (1 - var(--desktop)));
+    overflow: hidden;
+  }
+  .voy-device[data-mode="Phone"] .voy-browser,
+  .voy-device[data-mode="Desktop"] .voy-status {
+    display: flex;
+  }
+  .voy-device[data-mode="Tablet"] .voy-status {
+    height: calc(5cqh * (1 - var(--desktop)));
+  }
+  .voy-island {
+    opacity: calc(1 - 2 * var(--tablet));
+  }
+}
