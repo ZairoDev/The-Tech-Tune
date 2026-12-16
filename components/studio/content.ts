@@ -7,9 +7,11 @@ export const studioLinks = [
 
 export const services = [
   { kind: "design", title: "Digital Design", description: "Brand identities and digital experiences that feel like you.", detail: "Brand identity · UI/UX · Art direction", links: [{ href: "/design", label: "Digital design" }] },
-  { kind: "develop", title: "Development", description: "Fast, accessible websites and products that are built to last.", detail: "Websites · E-commerce · Web apps", links: [{ href: "/ecom", label: "E-commerce" }, { href: "/crm", label: "CRM" }, { href: "/rental", label: "Rental platforms" }] },
+  { kind: "develop", title: "Web Development", description: "Fast, accessible websites and products that are built to last.", detail: "Websites · E-commerce · Web apps", links: [{ href: "/ecom", label: "E-commerce" }, { href: "/crm", label: "CRM" }, { href: "/rental", label: "Rental platforms" }] },
+  { kind: "mobile", title: "App Development", description: "Useful, thoughtful apps for the people who keep your business moving.", detail: "iOS · Android · Product design", links: [{ href: "/mobile", label: "Mobile app development" }] },
   { kind: "grow", title: "Social & Growth", description: "Give people a reason to find you, follow you and come back.", detail: "Social content · SEO · Campaign creative", links: [{ href: "/seo", label: "SEO" }, { href: "/cc", label: "Content creation" }] },
   { kind: "strategy", title: "Digital Strategy", description: "Find the right problem to solve before investing in the solution.", detail: "Research · Positioning · Roadmaps", links: [] },
+
 ] as const;
 
 export const stages = [

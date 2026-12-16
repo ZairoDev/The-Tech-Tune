@@ -68,11 +68,12 @@ export function SignalArtwork() {
   );
 }
 
-export function StudioGlyph({ kind }: { kind: "design" | "develop" | "grow" | "strategy" }) {
+export function StudioGlyph({ kind }: { kind: "design" | "develop" | "mobile" | "grow" | "strategy" }) {
   return (
     <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
       {kind === "design" && <path d={spark} transform="translate(50 50) scale(.71)" stroke="currentColor" strokeWidth="9" strokeLinecap="round" />}
       {kind === "develop" && <path d="M34 22 9 50l25 28m32-56 25 28-25 28M58 14 42 86" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />}
+      {kind === "mobile" && <path d="M34 8h32a10 10 0 0 1 10 10v64a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V18a10 10 0 0 1 10-10ZM43 20h14M44 80h12" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />}
       {kind === "grow" && <path d="M13 78 39 52l16 16L86 29M62 29h24v24" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />}
       {kind === "strategy" && <g stroke="currentColor" strokeWidth="6"><circle cx="50" cy="50" r="36" /><circle cx="50" cy="50" r="23" /><circle cx="50" cy="50" r="9" /><path d="m51 49 35-35" /></g>}
     </svg>
