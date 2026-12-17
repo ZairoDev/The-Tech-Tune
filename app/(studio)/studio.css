@@ -85,6 +85,7 @@ svg { display: block; flex-shrink: 0; }
 .studio-service { background: var(--studio-paper); --service-color: var(--studio-cream); }
 .studio-service-design { --service-color: var(--studio-purple); }
 .studio-service-develop { --service-color: var(--studio-lime); }
+.studio-service-mobile { --service-color: #ebdfcd; }
 .studio-service-grow { --service-color: var(--studio-coral); }
 .studio-service-strategy { --service-color: #e6d9fc; }
 .studio-service summary { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 26%) auto; gap: clamp(12px, 2.3vw, 36px); align-items: center; padding: clamp(14px, 2.1vw, 30px); transition: background-color .3s var(--studio-ease); }
@@ -94,6 +95,7 @@ svg { display: block; flex-shrink: 0; }
 .studio-service-icon > svg { width: 67%; transition: transform .5s var(--studio-ease); }
 .studio-service summary:hover .studio-service-icon > svg { transform: rotate(-12deg) scale(1.07); }
 .studio-service-develop summary:hover .studio-service-icon > svg { transform: translateX(4px); }
+.studio-service-mobile summary:hover .studio-service-icon > svg { transform: translateY(-3px) rotate(6deg); }
 .studio-service-grow summary:hover .studio-service-icon > svg { transform: translate(3px, -4px); }
 .studio-service-strategy summary:hover .studio-service-icon > svg { transform: scale(.85); }
 .studio-plus { transition: transform .35s var(--studio-ease); }

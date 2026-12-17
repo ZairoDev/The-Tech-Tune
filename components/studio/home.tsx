@@ -47,7 +47,7 @@ function Services() {
       <div className="studio-frame">
         <Reveal className="studio-section-intro">
           <h2 id="studio-services-title">We bring ideas<br />to life.</h2>
-          <p>Four ways we can help, from deciding what to build to getting it in front of the right people.</p>
+          <p>Five ways we can help, from deciding what to build to getting it in front of the right people.</p>
         </Reveal>
         <ol className="studio-service-list">
           {services.map((service, index) => (
