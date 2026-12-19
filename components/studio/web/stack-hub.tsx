@@ -1,309 +1,152 @@
 "use client";
 
 import Image from "next/image";
-import {
-  CalendarCheck,
-  Check,
-  Gauge,
-  Globe,
-  MessageSquare,
-  PenTool,
-  Search,
-  Send,
-  ShieldCheck,
-} from "lucide-react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import * as m from "motion/react-m";
-import { useRef, useState } from "react";
-import { launchChecklist } from "./content";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Gauge, Mail, PenLine, RotateCcw, Search } from "lucide-react";
+import { useState } from "react";
+import { WebTechShowcase } from "./tech-showcase";
 
-type LayerId = "cms" | "leads" | "speed" | "seo" | "bookings";
-
-const integrationIcons = [
-  { name: "WhatsApp", src: "/images/ecom/integrations/whatsapp.svg" },
-  { name: "Razorpay", src: "/images/ecom/integrations/razorpay.svg" },
-  { name: "Stripe", src: "/images/ecom/integrations/stripe.svg" },
-  { name: "Analytics", src: "/images/ecom/integrations/analytics.svg" },
-  { name: "Mailchimp", src: "/images/ecom/integrations/mailchimp.svg" },
-  { name: "Meta Pixel", src: "/images/ecom/integrations/meta.svg" },
+const features = [
+  { id: "edit", name: "Edit", title: "Page editor", icon: PenLine },
+  { id: "leads", name: "Inbox", title: "Enquiries", icon: Mail },
+  { id: "speed", name: "Speed", title: "Page speed", icon: Gauge },
+  { id: "search", name: "Search", title: "Search results", icon: Search },
+  { id: "booking", name: "Book", title: "Bookings", icon: CalendarDays },
 ] as const;
 
-const layers: readonly {
-  id: LayerId;
-  label: string;
-  tag: string;
-  title: string;
-  line: string;
-  tools: readonly string[];
-}[] = [
-  {
-    id: "cms",
-    label: "CMS & editing",
-    tag: "Self-serve updates",
-    title: "Edit pages without breaking layouts.",
-    line: "Swap headlines, publish case studies or add team members in a clean editor with spacing guardrails built in.",
-    tools: ["Structured CMS", "Draft previews", "Image optimisation", "Instant publish"],
-  },
-  {
-    id: "leads",
-    label: "Forms, WhatsApp & CRM",
-    tag: "Lead capture",
-    title: "Every enquiry lands where your team works.",
-    line: "Route form submissions straight to email, Slack, WhatsApp or your CRM — with spam protection included.",
-    tools: ["Smart enquiry forms", "Click-to-WhatsApp", "CRM webhooks", "Auto-confirmations"],
-  },
-  {
-    id: "speed",
-    label: "Speed & performance",
-    tag: "Core Web Vitals",
-    title: "Built to feel instant on real phones.",
-    line: "Next-gen image sizing, lean scripts and modern rendering so ad clicks and mobile visitors never bounce.",
-    tools: ["WebP/AVIF media", "Edge caching", "Zero theme bloat", "Mobile-first CSS"],
-  },
-  {
-    id: "seo",
-    label: "SEO & search structure",
-    tag: "Found organically",
-    title: "Readable by people and search engines.",
-    line: "Clean URLs, structured metadata, Open Graph cards, XML sitemaps and 301 redirect maps for redesigns.",
-    tools: ["Semantic HTML", "Schema & metadata", "301 redirect map", "Search Console ready"],
-  },
-  {
-    id: "bookings",
-    label: "Payments & bookings",
-    tag: "Take action online",
-    title: "Let visitors book or pay in two taps.",
-    line: "Embed live calendar booking, deposit checkout or multi-step estimators right inside your website.",
-    tools: ["Razorpay & Stripe", "Calendar booking", "Quote calculators", "Email receipts"],
-  },
-] as const;
+const photos = [
+  { file: "gel", alt: "An open jar of Dew water gel in sunlit water" },
+  { file: "skin", alt: "A customer applying moisturiser to her cheek" },
+  { file: "studio", alt: "A treatment bed in the sunlit Dew studio" },
+];
 
-function LayerVisual({ id }: { id: LayerId }) {
-  if (id === "cms") {
-    return (
-      <div className="web-hub-visual" aria-hidden="true">
-        <div className="web-hub-chrome">
-          <span><PenTool size={13} /> Page editor · Home</span>
-          <small>Published</small>
-        </div>
-        <div className="web-cms-mock">
-          <div className="web-cms-field">
-            <span>HERO HEADLINE</span>
-            <strong>Spaces shaped for natural light.</strong>
-          </div>
-          <div className="web-cms-row">
-            <div className="web-cms-field">
-              <span>PRIMARY BUTTON</span>
-              <strong>Book a studio walk ↗</strong>
-            </div>
-            <div className="web-cms-field">
-              <span>STATUS</span>
-              <strong className="is-live">Live in 4s</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (id === "leads") {
-    return (
-      <div className="web-hub-visual" aria-hidden="true">
-        <div className="web-hub-chrome">
-          <span><Send size={13} /> Lead routing · Active</span>
-          <small>200 OK</small>
-        </div>
-        <div className="web-flow-mock">
-          <div className="web-flow-node">
-            <MessageSquare size={16} />
-            <div>
-              <strong>Website form / WhatsApp</strong>
-              <span>New project enquiry received</span>
-            </div>
-          </div>
-          <div className="web-flow-arrow">↓ Instant webhook</div>
-          <div className="web-flow-split">
-            <div className="web-flow-chip">CRM pipeline</div>
-            <div className="web-flow-chip">Team inbox</div>
-            <div className="web-flow-chip">Client receipt</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (id === "speed") {
-    return (
-      <div className="web-hub-visual" aria-hidden="true">
-        <div className="web-hub-chrome">
-          <span><Gauge size={13} /> Performance audit</span>
-          <small>Mobile 4G</small>
-        </div>
-        <div className="web-speed-mock">
-          {[
-            ["First paint", "0.6s", "94%"],
-            ["Image weight", "WebP · lazy", "90%"],
-            ["Script bundle", "Lean JS", "96%"],
-          ].map(([label, value, width]) => (
-            <div key={label} className="web-speed-row">
-              <div>
-                <span>{label}</span>
-                <strong>{value}</strong>
-              </div>
-              <div className="web-speed-track">
-                <m.i
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ width, transformOrigin: "left" }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (id === "seo") {
-    return (
-      <div className="web-hub-visual" aria-hidden="true">
-        <div className="web-hub-chrome">
-          <span><Search size={13} /> Search & social preview</span>
-          <small>Indexed</small>
-        </div>
-        <div className="web-seo-mock">
-          <span className="web-seo-url"><Globe size={12} /> forma-studio.example/projects</span>
-          <strong>Forma Studio — Residential Architecture & Interiors</strong>
-          <p>Custom homes and hospitality spaces shaped around natural light, stone and climate.</p>
-          <div className="web-seo-tags">
-            <span>Sitemap.xml</span>
-            <span>OG Card</span>
-            <span>301 Safe</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="web-hub-visual" aria-hidden="true">
-      <div className="web-hub-chrome">
-        <span><CalendarCheck size={13} /> Booking & checkout</span>
-        <small>Connected</small>
-      </div>
-      <div className="web-book-mock">
-        <div className="web-book-slots">
-          <span>Tue · 11:00</span>
-          <span className="is-picked">Wed · 15:30</span>
-          <span>Thu · 10:00</span>
-        </div>
-        <div className="web-book-bar">
-          <div>
-            <strong>Consultation confirmed</strong>
-            <span>Calendar invite + payment link sent</span>
-          </div>
-          <ShieldCheck size={20} />
-        </div>
-      </div>
-    </div>
-  );
-}
+const original = "Just add Dew.";
+const slots = ["10:00", "12:30", "15:00"];
+type Feature = (typeof features)[number]["id"];
 
 export function WebStackHub() {
-  const [activeId, setActiveId] = useState<LayerId>("cms");
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start 42%"],
-  });
-  const titleLift = useTransform(scrollYProgress, [0, 1], ["12%", "0%"]);
-
-  const active = layers.find((layer) => layer.id === activeId) ?? layers[0];
+  const [active, setActive] = useState<Feature>("edit");
+  const [headline, setHeadline] = useState(original);
+  const [scenes, setScenes] = useState({ shop: 0, leads: 1, booking: 2 });
+  const [route, setRoute] = useState("WhatsApp");
+  const [size, setSize] = useState(300);
+  const [time, setTime] = useState(slots[0]);
+  const [confirmed, setConfirmed] = useState(false);
+  const text = headline.trim() || original;
+  const page = active === "booking" || active === "leads" ? active : "shop";
+  const scene = scenes[page];
+  function setPhoto(index: number) {
+    setScenes(previous => ({ ...previous, [page]: index }));
+  }
+  const image = photos[scene];
+  const caption = active === "booking" ? "Visit Dew." : active === "leads" ? "Ask Dew." : text;
 
   return (
-    <section
-      ref={sectionRef}
-      id="connect"
-      className="studio-section web-hub"
-      aria-labelledby="web-hub-title"
-    >
+    <section id="connect" className="studio-section web-hub" aria-labelledby="web-hub-title">
       <div className="studio-frame">
         <div className="studio-section-intro">
-          <m.h2
-            id="web-hub-title"
-            style={reduced ? undefined : { y: titleLift }}
-          >
-            Wired into<br />your business.
-          </m.h2>
-          <p>
-            A website isn’t just pages. Click any layer to see the editing, speed, SEO and tools built in underneath.
-          </p>
+          <h2 id="web-hub-title">Wired into<br />your business.</h2>
+          <p>Take the controls at Dew, our demo skincare shop. Edit the homepage, route an enquiry or book a visit.</p>
         </div>
-
-        <div className="web-hub-grid">
-          <div className="web-hub-tabs" role="tablist" aria-label="Website capabilities">
-            {layers.map((layer, index) => (
-              <button
-                key={layer.id}
-                type="button"
-                role="tab"
-                aria-selected={layer.id === active.id}
-                onClick={() => setActiveId(layer.id)}
-              >
-                <span>0{index + 1}</span>
-                <strong>{layer.label}</strong>
+        <div className="hub-modes" role="group" aria-label="Try a website feature">
+          {features.map(({ id, name, title, icon: Icon }) => (
+            <button type="button" key={id} id={`hub-${id}`} aria-pressed={id === active} aria-controls="hub-demo"
+              onClick={() => setActive(id)}>
+              <Icon size={20} aria-hidden="true" /><span>{title}</span><b>{name}</b>
+            </button>
+          ))}
+        </div>
+        <div className="hub-workbench" id="hub-demo" role="region" aria-labelledby={`hub-${active}`}>
+          <div className="hub-store">
+            <div className="hub-bar">
+              <b>Dew.</b>
+              <button type="button" onClick={() => setActive(active === "booking" ? "edit" : "booking")}>
+                {active === "booking" ? "Back to shop" : "Book a visit"} <ArrowUpRight size={16} />
               </button>
-            ))}
-          </div>
-
-          <m.div
-            key={active.id}
-            className="web-hub-panel"
-            role="tabpanel"
-            initial={reduced ? undefined : { opacity: 0.72, y: 10 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="web-hub-copy">
-              <span className="web-hub-tag">{active.tag}</span>
-              <h3>{active.title}</h3>
-              <p>{active.line}</p>
-              <ul className="web-hub-chips">
-                {active.tools.map((tool) => (
-                  <li key={tool}>
-                    <Check size={14} aria-hidden="true" />
-                    <span>{tool}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-
-            <div className="web-hub-right">
-              <LayerVisual id={active.id} />
-              <div className="web-logo-dock" aria-label="Supported tools and integrations">
-                {integrationIcons.map((icon) => (
-                  <span key={icon.name} className="web-logo-tile" title={icon.name}>
-                    <Image src={icon.src} alt={icon.name} width={22} height={22} />
-                  </span>
-                ))}
+            <div className="hub-cover">
+              <Image key={image.file} src={`/images/web/dew-${image.file}.webp`} alt={image.alt} fill unoptimized />
+              <strong data-long={caption.length > 16}>{caption}</strong>
+            </div>
+            <div className="hub-gallery">
+              <span>{["Water gel", "Skin care", "The studio"][scene]}</span>
+              <div>
+                <button type="button" aria-label="Previous shop photo" onClick={() => setPhoto((scene + photos.length - 1) % photos.length)}><ArrowLeft size={19} /></button>
+                <span aria-live="polite">0{scene + 1} / 03</span>
+                <button type="button" aria-label="Next shop photo" onClick={() => setPhoto((scene + 1) % photos.length)}><ArrowRight size={19} /></button>
               </div>
             </div>
-          </m.div>
+          </div>
+          <div className="hub-controls" key={active}>
+            {active === "edit" && <>
+              <span>Page editor</span>
+              <h3>Make it yours.</h3>
+              <p>Type a headline or choose a photo. Your changes appear in the shop as you go.</p>
+              <label htmlFor="dew-title">Homepage headline</label>
+              <div className="hub-editor">
+                <input id="dew-title" maxLength={30} value={headline} placeholder={original} onChange={event => setHeadline(event.target.value)} />
+                <button type="button" aria-label="Restore original headline" onClick={() => setHeadline(original)}><RotateCcw size={18} /></button>
+              </div>
+              <div className="hub-photos" role="group" aria-label="Homepage photo">
+                {photos.map(({ file, alt }, i) => (
+                  <button key={file} type="button" aria-pressed={scene === i} onClick={() => setPhoto(i)}>
+                    <Image src={`/images/web/dew-${file}.webp`} fill unoptimized alt={alt} />
+                    {scene === i && <Check size={20} />}
+                  </button>
+                ))}
+              </div>
+            </>}
+            {active === "leads" && <>
+              <span>New enquiry</span>
+              <h3>“Can I try the gel before I order?”</h3>
+              <p>Choose where your team receives this message.</p>
+              <div className="hub-options" role="group" aria-label="Route enquiry">
+                {["WhatsApp", "Email"].map(name => (
+                  <button key={name} type="button" aria-pressed={route === name} onClick={() => setRoute(name)}>
+                    {name === "WhatsApp" ? <Image src="/images/web/brands/whatsapp.svg" width={20} height={20} alt="" /> : <Mail size={18} />}{name}
+                  </button>
+                ))}
+              </div>
+              <p className="hub-result" role="status" key={route}>Sales team via {route} · Copy to CRM</p>
+            </>}
+            {active === "speed" && <>
+              <label htmlFor="dew-weight">Photo size · {size.toLocaleString("en-US")} KB</label>
+              <h3>{(size / 500).toFixed(1)} seconds</h3>
+              <p>Slide to compare estimated download times on a 4 Mbps connection.</p>
+              <input type="range" id="dew-weight" min={100} max={2000} step={50} value={size}
+                aria-valuetext={`${size} kilobytes`} onChange={event => setSize(event.target.valueAsNumber)} />
+              <div className="hub-estimate">
+                <span>Original · 2 MB <b>4.0 s</b></span><div />
+                <span>Selected size <b>{(size / 500).toFixed(1)} s</b></span><div style={{ width: `${size / 20}%` }} />
+              </div>
+            </>}
+            {active === "search" && <>
+              <label htmlFor="dew-search">Search preview</label>
+              <h3>Get found.</h3>
+              <p>See how your homepage headline reads in search results.</p>
+              <input id="dew-search" maxLength={30} value={headline} placeholder={original} onChange={event => setHeadline(event.target.value)} />
+              <div className="hub-search">
+                <span>dew.example</span>
+                <strong>{text} | Dew Skincare</strong>
+                <p>Explore the water gel and find your skincare routine.</p>
+              </div>
+            </>}
+            {active === "booking" && <>
+              <span>Skin consultation · Friday</span>
+              <h3>{confirmed ? "Visit reserved." : "Pick a time."}</h3>
+              <p>Try a booking. No payment will be taken.</p>
+              <div className="hub-options" role="group" aria-label="Consultation time">
+                {slots.map(slot => (
+                  <button key={slot} type="button" aria-pressed={time === slot} onClick={() => { setTime(slot); setConfirmed(false); }}>{slot}</button>
+                ))}
+              </div>
+              <p className="hub-result" role="status">{confirmed ? `Demo booking for Friday at ${time}` : "₹500 deposit · ₹1,000 due at your visit"}</p>
+              <button type="button" className="studio-button studio-button-ink" onClick={() => setConfirmed(!confirmed)}>
+                {confirmed ? "Reset booking" : "Try booking"} {confirmed ? <RotateCcw size={17} /> : <ArrowUpRight size={17} />}
+              </button>
+            </>}
+          </div>
         </div>
-
-        <div className="web-handoff-bar" aria-label="Included on every launch">
-          <span className="web-handoff-label">Ships on launch day</span>
-          <ul>
-            {launchChecklist.map((item) => (
-              <li key={item}>
-                <Check size={14} aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <WebTechShowcase />
       </div>
     </section>
   );

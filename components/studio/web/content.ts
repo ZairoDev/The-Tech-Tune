@@ -1,40 +1,30 @@
-export type StartingPoint = {
-  id: "scratch" | "redesign" | "upgrade";
-  num: string;
-  tag: string;
-  title: string;
-  lead: string;
-  tone: "purple" | "lime" | "sand";
-  chips: readonly string[];
-};
-
-export const startingPoints: readonly StartingPoint[] = [
+export const startingPoints = [
   {
     id: "scratch",
-    num: "01",
-    tag: "From scratch",
-    title: "Blank page to live.",
-    lead: "New business or fresh launch? We take rough notes to a fast custom domain.",
-    tone: "purple",
-    chips: ["Sitemap & copy flow", "Custom UI", "Domain & launch"],
+    tag: "New site",
+    title: "Launch your first site.",
+    lead: "Bring us the idea. We’ll plan the pages, design your storefront and get it online.",
+    steps: ["Map the buying journey", "Design for mobile and desktop", "Connect your domain and launch"],
+    action: "Start a new site",
+    href: "#contact",
   },
   {
     id: "redesign",
-    num: "02",
-    tag: "Redesign & rebuild",
-    title: "Old site, rebuilt right.",
-    lead: "Keep the brand equity, drop the sluggish template and keep your SEO intact.",
-    tone: "lime",
-    chips: ["UX & speed audit", "Mobile overhaul", "301 redirects"],
+    tag: "Redesign",
+    title: "Make the next step obvious.",
+    lead: "Keep the parts people recognise. We’ll simplify the journey from browsing to booking.",
+    steps: ["Find where visitors get stuck", "Rework navigation and layouts", "Redirect pages that move"],
+    action: "Compare before and after",
+    href: "#redesign",
   },
   {
     id: "upgrade",
-    num: "03",
-    tag: "Fix & expand",
-    title: "Upgrade what’s live.",
-    lead: "Not ready for a full rebuild? Add campaign pages, new flows or speed fixes.",
-    tone: "sand",
-    chips: ["Landing pages", "Speed rescue", "Tool integrations"],
+    tag: "Upgrade",
+    title: "Add what’s missing.",
+    lead: "Already happy with your site? We can add a feature like quick shopping without rebuilding the whole store.",
+    steps: ["Review the current setup", "Build and connect the new feature", "Test it on real devices"],
+    action: "Plan an upgrade",
+    href: "#contact",
   },
 ] as const;
 
@@ -199,43 +189,19 @@ export const architecturePillars = [
 ] as const;
 
 export const launchChecklist = [
-  "Domain & SSL setup",
-  "Mobile & browser QA",
-  "301 redirect safety",
-  "SEO & social previews",
-  "Editable CMS handoff",
-  "Full source ownership",
+  { id: "domain", title: "Domain & security", detail: "Your domain opens the site over HTTPS." },
+  { id: "devices", title: "Device testing", detail: "Forms and links work across phones and browsers." },
+  { id: "redirects", title: "Page redirects", detail: "Old links lead to the right new pages." },
+  { id: "search", title: "Search & sharing", detail: "Page titles and social previews are in place." },
+  { id: "editing", title: "Editor handover", detail: "Your team can edit and publish content." },
+  { id: "ownership", title: "Source code & access", detail: "You own the code and have admin access." },
 ] as const;
 
 export const webStages = [
-  {
-    title: "Discover",
-    tone: "strategy",
-    description:
-      "We align on your offer, audit your current site if you have one, and lock the sitemap and goals.",
-    output: "A clear brief and sitemap we can build from",
-  },
-  {
-    title: "Design",
-    tone: "design",
-    description:
-      "We craft the typography, visual system and desktop + phone layouts so you approve real screens early.",
-    output: "Approved designs and a clickable prototype",
-  },
-  {
-    title: "Develop",
-    tone: "develop",
-    description:
-      "We build clean, fast code, connect your CMS, forms or third-party tools, and test on real devices.",
-    output: "A private staging site you can click through",
-  },
-  {
-    title: "Launch",
-    tone: "grow",
-    description:
-      "We check speed, technical SEO and redirects, deploy cleanly without downtime, and hand over full control.",
-    output: "A live website your team can run with confidence",
-  },
+  { title: "Plan", output: "Homepage sketch", description: "We sketch the path from seeing the coffee to adding it to the bag." },
+  { title: "Design", output: "Design canvas", description: "We fit the photography, type and colours around the product." },
+  { title: "Build", output: "Shopping bag logic", description: "We connect the button to the bag so every click updates the quantity." },
+  { title: "Launch", output: "dayo.example", description: "We test the shopping flow before launch. Try adding a bag and changing the quantity." },
 ] as const;
 
 export const webSpecialties = [

@@ -12,7 +12,6 @@ import { WebRedesignLab } from "./redesign-lab";
 import { WebScrollProcess } from "./scroll-process";
 import { WebStackHub } from "./stack-hub";
 import { WebStartingPoints } from "./starting-points";
-import { WebTechShowcase } from "./tech-showcase";
 
 const mailto = `${SITE.emailHref}?subject=${encodeURIComponent("Website development with The Tech Tune")}&body=${encodeURIComponent("Hi The Tech Tune,\n\nI’d like to talk about building or redesigning a website.\n\nWhere we’re starting (from scratch / redesign / upgrade):\n\nCurrent website (if any):\n\nAI / LLM or integration needs:\n")}`;
 
@@ -70,10 +69,7 @@ export default function WebDevelopmentPage() {
 
       <WebFormats />
 
-      <div className="web-purple-cluster">
-        <WebTechShowcase />
-        <WebStackHub />
-      </div>
+      <WebStackHub />
 
       <WebInspector />
 

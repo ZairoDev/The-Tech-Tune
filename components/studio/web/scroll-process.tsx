@@ -1,209 +1,154 @@
 "use client";
 
 import Image from "next/image";
-import { CheckCircle2, Code2, Globe, Layers, Rocket, Sparkles } from "lucide-react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import * as m from "motion/react-m";
+import { ArrowRight, Check, Code2, Globe, Minus, MousePointer2, Pencil, Plus, ShoppingBag, SwatchBook } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { webStages } from "./content";
-import { NextjsLogo, OpenAILogo } from "./logos";
 
-function StageArtifact({ stage }: { stage: number }) {
+const icons = [Pencil, SwatchBook, Code2, Globe];
+const positions = [0.04, 0.36, 0.68, 1];
+const clamp = (value: number) => Math.max(0, Math.min(value, 1));
+
+function Sketch() {
   return (
-    <m.div
-      key={stage}
-      className={`web-proc-art is-stage-${stage}`}
-      initial={{ opacity: 0.65, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="web-proc-chrome">
-        <span>
-          {stage === 0 && <><Layers size={14} /> 01 · Sitemap &amp; Architecture</>}
-          {stage === 1 && <><Sparkles size={14} /> 02 · Interactive Visual Design</>}
-          {stage === 2 && <><Code2 size={14} /> 03 · Next.js + AI Build</>}
-          {stage === 3 && <><Rocket size={14} /> 04 · Live Production Launch</>}
-        </span>
-        <small>{stage === 3 ? "200 OK · LIVE" : `STEP 0${stage + 1} / 04`}</small>
+    <div className="build-sketch" aria-hidden="true">
+      <div className="build-plan">
+        <svg viewBox="0 0 480 320" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+          <path pathLength="1" d="M29 53 Q191 50 378 56 M28 61L368 59 M29 105Q182 102 283 107 M29 113L277 110" strokeWidth="14" />
+          <path pathLength="1" d="M24 154Q177 149 349 153 M26 171L287 170 M28 192L216 188" />
+          <path pathLength="1" d="M26 231L206 232L207 285L23 287L26 228M42 258L126 257M156 258H186L175 247M186 258L174 269" />
+          <path pathLength="1" d="M354 201Q335 270 227 258L245 246M228 259L244 273" />
+        </svg>
       </div>
+      <div className="build-plan">
+        <svg viewBox="0 0 480 370" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+          <g transform="rotate(-5 190 180)">
+            <path pathLength="1" d="M70 35L304 32L299 70L312 318L64 324L78 75Z M76 54L300 51M75 65L296 62M74 303L293 299" />
+            <path pathLength="1" d="M98 95Q177 91 264 94M100 104L256 102" strokeWidth="8" />
+            <path pathLength="1" d="M126 214Q112 145 181 144C258 141 254 265 180 260Q138 259 126 214ZM150 194Q161 172 169 194M191 194Q202 173 209 195M156 214Q180 247 208 211M181 132V119M123 153L110 136M240 154L252 137M109 189L93 187M252 191L268 189" />
+          </g>
+          <path pathLength="1" fill="var(--studio-cream)" d="M281 160L427 157L402 334Q348 344 306 334ZM270 160L273 140L433 137L439 158Z M282 139L289 124L419 122L428 138Z" />
+          <path pathLength="1" d="M292 210L416 207M301 295L408 292M329 248Q349 277 377 246M336 233L338 236M364 232L365 235M368 91L369 57M398 102L422 76M337 99L316 77" />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
-      {stage === 0 && (
-        <div className="web-proc-body web-proc-sitemap">
-          <div className="web-proc-node is-root">
-            <strong>Home · Core story &amp; proof</strong>
-            <span>/</span>
+function CoffeeShop({ stage }: { stage: number }) {
+  const [bags, setBags] = useState(0);
+  return (
+    <div className="build-shop" inert={stage !== 3}>
+      <div className="build-copy">
+        <strong>
+          Rise &amp; <br />grind.
+          {stage === 1 && <span className="build-selection" aria-hidden="true"><MousePointer2 size={30} fill="currentColor" /></span>}
+        </strong>
+        <p>Daybreak blend · 250 g</p>
+        {bags === 0 ? (
+          <button className="studio-button studio-button-ink" type="button" onClick={() => setBags(1)}>
+            Add to bag <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        ) : (
+          <div className="build-cart">
+            <button type="button" aria-label="Remove a bag" onClick={() => setBags(bags - 1)}><Minus size={17} /></button>
+            <span role="status">{bags} in bag</span>
+            <button type="button" aria-label="Add another bag" onClick={() => setBags(bags + 1)}><Plus size={17} /></button>
           </div>
-          <div className="web-proc-branches">
-            <div><strong>Services</strong><span>/services</span></div>
-            <div><strong>Work</strong><span>/work</span></div>
-            <div><strong>AI Concierge</strong><span>/api/chat</span></div>
-            <div><strong>Contact</strong><span>/contact</span></div>
-          </div>
-          <div className="web-proc-note">
-            <span>301 redirect map verified</span>
-            <span>Conversion funnel locked</span>
-          </div>
-        </div>
-      )}
-
-      {stage === 1 && (
-        <div className="web-proc-body web-proc-design">
-          <div className="web-proc-design-hero">
-            <div>
-              <small>APPROVED PROTOTYPE</small>
-              <strong>Spaces shaped for natural light.</strong>
-              <span className="web-proc-btn-chip">Start a project ↗</span>
-            </div>
-            <div className="web-proc-design-photo">
-              <Image
-                src="/images/design/arch.webp"
-                alt="Approved visual design frame"
-                fill
-                sizes="260px"
-              />
-            </div>
-          </div>
-          <div className="web-proc-swatches">
-            <span className="is-ink">Ink</span>
-            <span className="is-purple">Purple</span>
-            <span className="is-lime">Lime</span>
-            <span className="is-coral">Coral</span>
-          </div>
-        </div>
-      )}
-
-      {stage === 2 && (
-        <div className="web-proc-body web-proc-code">
-          <div className="web-proc-code-top">
-            <span><NextjsLogo width={15} height={15} /> app/page.tsx</span>
-            <span><OpenAILogo width={15} height={15} /> AI Streaming Ready</span>
-          </div>
-          <pre>
-            <code>{`export async function POST(req: Request) {
-  const { prompt } = await req.json();
-  return streamSiteAnswer({
-    model: "gpt-4o",
-    sources: cmsPages,
-    crmWebhook: process.env.CRM_URL,
-  });
-}`}</code>
-          </pre>
-          <div className="web-proc-note">
-            <span>TypeScript strict · 0 errors</span>
-            <span>Tested on iOS &amp; Android</span>
-          </div>
-        </div>
-      )}
-
-      {stage === 3 && (
-        <div className="web-proc-body web-proc-launch">
-          <div className="web-proc-live-banner">
-            <Globe size={24} />
-            <div>
-              <strong>https://yourbrand.com</strong>
-              <span>Deployed globally · SSL active · 0ms downtime</span>
-            </div>
-          </div>
-          <ul className="web-proc-checks">
-            <li><CheckCircle2 size={15} /> Core Web Vitals green on 4G mobile</li>
-            <li><CheckCircle2 size={15} /> Search Console, sitemap &amp; 301s live</li>
-            <li><CheckCircle2 size={15} /> Team walkthrough + 100% repo handoff</li>
-          </ul>
-        </div>
-      )}
-    </m.div>
+        )}
+      </div>
+      <div className="build-product">
+        <Image src="/images/design/playful.webp" alt="Dayo coffee beans and a takeaway cup" fill unoptimized />
+      </div>
+      <div className="build-nav"><b>Dayo.</b><span><ShoppingBag size={17} aria-hidden="true" /> Bag ({bags})</span></div>
+    </div>
   );
 }
 
 export function WebScrollProcess() {
-  const [active, setActive] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
-  const reduced = useReducedMotion();
+  const track = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start 42%"],
-  });
-  const titleLift = useTransform(scrollYProgress, [0, 1], ["12%", "0%"]);
+  // Each layer has its own interval. The same timeline runs backwards on scroll-up.
+  function draw(progress: number) {
+    const style = pin.current!.style;
+    const range = (start: number, end: number) => clamp((progress - start) / (end - start));
+    style.setProperty("--progress", String(clamp(progress / .92)));
+    style.setProperty("--draw", String(1 - range(-.35, 0)));
+    style.setProperty("--reveal", range(.12, .32) * 100 + "%");
+    style.setProperty("--code", (range(.43, .55) - range(.73, .85)) * 100 + "%");
+    style.setProperty("--typed", range(.49, .645) * 100 + "%");
+    setStage(progress < .2 ? 0 : progress < .49 ? 1 : progress < .82 ? 2 : 3);
+  }
 
-  // Observe the reading line while scrolling — mirrors /design's Journey choreography
   useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    let observer: IntersectionObserver;
-
-    function watch() {
-      observer?.disconnect();
-      const line = Math.round(window.innerHeight * (window.innerWidth <= 760 ? 0.6 : 0.48));
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              setActive(Number((entry.target as HTMLElement).dataset.stage));
-            }
-          }
-        },
-        { rootMargin: `-${line}px 0px -${window.innerHeight - line - 2}px 0px` }
-      );
-      for (const child of list!.children) observer.observe(child);
-    }
-
-    watch();
-    window.addEventListener("resize", watch);
+    const rail = track.current!;
+    const panel = pin.current!;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const length = rail.offsetHeight - panel.offsetHeight;
+      if (length <= 0) return;
+      const progress = -rail.getBoundingClientRect().top / length;
+      draw(progress);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(rail);
+    resize.observe(panel);
+    window.addEventListener("scroll", schedule, { passive: true });
+    update();
     return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", watch);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
+  function jump(index: number) {
+    const rail = track.current!;
+    const distance = rail.offsetHeight - pin.current!.offsetHeight;
+    if (!distance) {
+      draw(positions[index]);
+      return;
+    }
+    window.scrollTo({ top: window.scrollY + rail.getBoundingClientRect().top + distance * positions[index], behavior: "smooth" });
+  }
+
+  const Icon = icons[stage];
   return (
-    <section
-      ref={sectionRef}
-      id="process"
-      className="studio-section web-scroll-process"
-      aria-labelledby="web-process-title"
-    >
+    <section id="process" className="studio-section web-scroll-process" aria-labelledby="web-process-title">
       <div className="studio-frame">
         <div className="studio-section-intro">
-          <m.h2 id="web-process-title" style={reduced ? undefined : { y: titleLift }}>
-            From rough notes<br />to a live domain.
-          </m.h2>
-          <p>
-            Scroll or tap any stage to watch a real build evolve from sitemap to live launch.
-          </p>
+          <h2 id="web-process-title">From sketch<br />to storefront.</h2>
+          <p>Follow a coffee shop’s website from the first sketch to a working shopping bag.</p>
         </div>
-
-        <div className="web-proc-grid">
-          <div className="web-proc-sticky">
-            <div className="web-proc-progress" aria-hidden="true">
-              {webStages.map((s, idx) => (
-                <i key={s.title} data-complete={idx <= active} />
+        <div className="build-track" ref={track}>
+          <div className="build-pin" ref={pin} data-stage={stage}>
+            <div className="build-steps" role="group" aria-label="Website build stages">
+              {webStages.map((item, index) => (
+                <button key={item.title} type="button" aria-pressed={stage === index} onClick={() => jump(index)}>
+                  <span>0{index + 1}</span>{item.title}
+                </button>
               ))}
             </div>
-            <StageArtifact stage={active} />
+            <div className="build-window">
+              <div className="build-bar">
+                <span><Icon size={17} aria-hidden="true" />{webStages[stage].output}</span>
+                {stage === 3 && <span><Check size={16} /> Live demo</span>}
+              </div>
+              <div className="build-canvas">
+                <CoffeeShop stage={stage} />
+                <Sketch />
+                <div className="build-code" aria-hidden="true">
+                  <strong>Storefront.tsx</strong>
+                  <pre><code><b>const</b> [bags, setBags] = useState(0);{"\n\n"}<b>function</b> addToBag() {"{"}{"\n"}  setBags(count =&gt; count + 1);{"\n"}{"}"}{"\n\n"}<em>&lt;button</em> onClick={"{addToBag}"}<em>&gt;</em>{"\n"}  Add to bag{"\n"}<em>&lt;/button&gt;</em></code></pre>
+                </div>
+              </div>
+            </div>
+            <p className="build-caption" key={stage}>{webStages[stage].description}</p>
           </div>
-
-          <ol ref={listRef} className="web-proc-steps">
-            {webStages.map((stage, index) => (
-              <li
-                key={stage.title}
-                data-stage={index}
-                data-active={active === index}
-              >
-                <button
-                  type="button"
-                  aria-pressed={active === index}
-                  onClick={() => setActive(index)}
-                >
-                  <span>0{index + 1}</span>
-                  <strong>{stage.title}</strong>
-                </button>
-                <p>{stage.description}</p>
-                <b>{stage.output}</b>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>

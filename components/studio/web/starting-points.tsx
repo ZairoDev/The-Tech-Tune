@@ -1,130 +1,100 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import * as m from "motion/react-m";
-import { useRef } from "react";
-import { startingPoints, type StartingPoint } from "./content";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Check, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import { startingPoints } from "./content";
 
-const cardMedia: Record<
-  StartingPoint["id"],
-  { src: string; alt: string; badge: string; stat: string }
-> = {
-  scratch: {
-    src: "/images/design/minimal.webp",
-    alt: "Minimalist editorial layout for a brand launching from scratch.",
-    badge: "ZERO TO LIVE",
-    stat: "Custom from day 1",
-  },
-  redesign: {
-    src: "/images/design/riviera.webp",
-    alt: "Sunlit coastal photography showing a crisp modern website redesign.",
-    badge: "OLD → NEW",
-    stat: "301 SEO safe",
-  },
-  upgrade: {
-    src: "/images/design/velocity.webp",
-    alt: "High-energy editorial photography representing site speed and expansion.",
-    badge: "0.7s LOAD",
-    stat: "+ New features",
-  },
-};
+type Path = (typeof startingPoints)[number]["id"];
 
-function ParallaxCard({ item, index }: { item: StartingPoint; index: number }) {
-  const cardRef = useRef<HTMLLIElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  });
+const destinations = [
+  { title: "Riviera", photo: "riviera", detail: "Beach days" },
+  { title: "Amalfi", photo: "coast", detail: "Cliffside cafés" },
+  { title: "Positano", photo: "casa-campaign", detail: "Sunset stays" },
+];
 
-  // Gentle editorial staggered parallax just like /design's gallery prints
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    index === 1 ? ["10%", "-10%"] : index === 2 ? ["5%", "-5%"] : ["0%", "0%"]
-  );
-  const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1, 1.06]);
-  const media = cardMedia[item.id];
+function SitePreview({ path }: { path: Path }) {
+  const [choice, setChoice] = useState(0);
+  const destination = destinations[choice];
+  const [size, setSize] = useState("M");
+  const [added, setAdded] = useState(false);
+  const coffee = path === "scratch";
+  const travel = path === "redesign";
+  const photo = coffee ? (choice ? "luxury" : "minimal") : travel ? destination.photo : "velocity";
+  const title = coffee ? (choice ? "Guatemala" : "Ethiopia") : travel ? destination.title : "Wind shell";
+  const brand = coffee ? "Dayo." : travel ? "Away." : "Velocity.";
 
   return (
-    <li ref={cardRef}>
-      <m.article
-        className={`web-start-card is-${item.tone}`}
-        style={reduced ? undefined : { y }}
-        whileHover={reduced ? undefined : { y: -6 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="web-start-head">
-          <span className="web-start-num">{item.num}</span>
-          <span className="web-start-tag">{item.tag}</span>
+    <div className="web-sample" role="group" aria-label={`${brand} Interactive website example`}>
+      <div className="web-sample-art">
+        <Image key={photo} src={`/images/design/${photo}.webp`} fill unoptimized alt="" />
+        {!coffee && <span className="web-sample-brand">{brand}</span>}
+        {travel && <strong key={title}>{title}</strong>}
+        {!coffee && !travel && <strong>In<br />motion</strong>}
+      </div>
+      <div className="web-sample-controls">
+        <div aria-live="polite">
+          <span>{coffee ? "Whole bean" : travel ? "Explore Italy" : added ? "Added to bag" : "Choose size"}</span>
+          <b>{travel ? <><span className="studio-sr">{title} </span>{destination.detail}</> : added ? `${title} · ${size}` : title}</b>
         </div>
-
-        <div className="web-start-photo">
-          <m.div className="web-start-photo-inner" style={reduced ? undefined : { scale: imgScale }}>
-            <Image
-              src={media.src}
-              alt={media.alt}
-              fill
-              sizes="(max-width: 1050px) 100vw, 33vw"
-            />
-          </m.div>
-          <span className="web-start-badge">{media.badge}</span>
-          <span className="web-start-stat">{media.stat}</span>
-        </div>
-
-        <h3>{item.title}</h3>
-        <p className="web-start-lead">{item.lead}</p>
-
-        <ul className="web-start-chips">
-          {item.chips.map((chip) => (
-            <li key={chip}>{chip}</li>
-          ))}
-        </ul>
-
-        <a className="web-start-cta" href="#contact">
-          Start this path <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-      </m.article>
-    </li>
+        {coffee ? (
+          <div role="group" aria-label="Choose a roast">
+            {["Medium", "Dark"].map((roast, i) => (
+              <button key={roast} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{roast}</button>
+            ))}
+          </div>
+        ) : travel ? (
+          <div>
+            <button type="button" aria-label="Previous destination" onClick={() => setChoice((choice + destinations.length - 1) % destinations.length)}><ArrowLeft size={20} /></button>
+            <button type="button" aria-label="Next destination" onClick={() => setChoice((choice + 1) % destinations.length)}><ArrowRight size={20} /></button>
+          </div>
+        ) : (
+          <div role="group" aria-label="Try the quick shop">
+            {["S", "M", "L"].map(option => (
+              <button type="button" key={option} aria-pressed={size === option} onClick={() => { setSize(option); setAdded(false); }}>{option}</button>
+            ))}
+            <button type="button" aria-label={added ? "Remove from sample bag" : "Add to sample bag"} onClick={() => setAdded(!added)}>
+              {added ? <Check size={18} /> : <ShoppingBag size={18} />}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
 export function WebStartingPoints() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start 40%"],
-  });
-  const titleLift = useTransform(scrollYProgress, [0, 1], ["12%", "0%"]);
+  const [active, setActive] = useState(0);
+  const item = startingPoints[active];
+  const LinkIcon = item.href === "#contact" ? ArrowUpRight : ArrowDownRight;
 
   return (
-    <section
-      ref={sectionRef}
-      id="starting-points"
-      className="studio-section web-starts"
-      aria-labelledby="web-starts-title"
-    >
+    <section id="starting-points" className="studio-section web-starts" aria-labelledby="web-starts-title">
       <div className="studio-frame">
         <div className="studio-section-intro">
-          <m.h2
-            id="web-starts-title"
-            style={reduced ? undefined : { y: titleLift }}
-          >
-            Start fresh.<br />Or rebuild smarter.
-          </m.h2>
-          <p>
-            Three clean ways in — whether you have a blank page, an outdated site or a live one that needs more power.
-          </p>
+          <h2 id="web-starts-title">Where are you<br />starting from?</h2>
+          <p>Pick the path that fits your site. Try the example to see what we could build together.</p>
         </div>
-
-        <ol className="web-starts-grid">
-          {startingPoints.map((item, index) => (
-            <ParallaxCard key={item.id} item={item} index={index} />
-          ))}
-        </ol>
+        <div className="web-paths" data-path={item.id}>
+          <div className="web-path-picker" role="group" aria-label="Choose a starting point">
+            {startingPoints.map((point, i) => (
+              <button key={point.id} type="button" aria-pressed={active === i} aria-controls="web-path-example" onClick={() => setActive(i)}>
+                <span>0{i + 1}</span>{point.tag}<ArrowDownRight size={22} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          <div id="web-path-example">
+            <div className="web-path-panel" key={item.id}>
+              <SitePreview path={item.id} />
+              <div className="web-path-copy">
+                <h3 aria-live="polite">{item.title}</h3>
+                <p>{item.lead}</p>
+                <ul>{item.steps.map(step => <li key={step}>{step}</li>)}</ul>
+                <a className="studio-text-link" href={item.href}>{item.action} <LinkIcon size={18} aria-hidden="true" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

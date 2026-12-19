@@ -1,150 +1,159 @@
-.rank-page { background: var(--studio-base); color: var(--studio-ink); }
-
-.rank-hero { padding-top: clamp(12px, 2vw, 28px); }
-
-.rank-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  gap: clamp(28px, 4vw, 72px);
-  align-items: start;
+.rank-page { overflow:clip; color:var(--studio-ink); background:var(--studio-base) }
+.rank-page button { font:inherit; font-weight:800; color:inherit; padding:0; border:0; background:none; cursor:pointer; min-height:44px }
+.rank-page button svg,.rank-page summary svg { flex:none }
+.rank-page > .studio-header { position:absolute; inset:0 0 auto }
+.rank-hero { background:var(--studio-lime); overflow:hidden }
+.rank-poster {
+  display:grid;
+  align-items:center;
+  min-height:clamp(calc(min(48vw, 920px) + 88px), calc(100svh - 76px), min(60vw + 95px, 1090px));
+  padding-block:104px 42px;
+  position:relative;
+  container-type:inline-size;
 }
-
-.rank-hero h1 {
-  margin: 12px 0 16px;
-  font-size: clamp(48px, 5.5vw, 92px);
-  line-height: .94;
-  letter-spacing: -.067em;
-  text-wrap: initial;
+.rank-copy { position:relative; z-index:1; width:49% }
+.rank-copy h1 { font-size:clamp(110px,min(16.8cqw,23svh),250px); font-weight:800; line-height:.85; letter-spacing:-.061em; margin:.12em 0 .2em -.045em; text-wrap:initial }
+.rank-copy .studio-hero-details p { max-width:36ch }
+.rank-portrait { position:absolute; width:min(60vw, max(min(48vw, 920px), 100svh - 164px), 1000px); right:calc(50% - 50vw); bottom:0 }
+.rank-portrait img { width:100%; height:auto; display:block; transform-origin:50% 100% }
+.rank-eyes {
+  position:absolute; pointer-events:none;
+  left:calc(100% * 410 / 1254); top:calc(100% * 550 / 1254);
+  width:calc(100% * 400 / 1254); height:auto;
 }
-
-.rank-hero-grid > div > p { max-width: 34ch; font-size: clamp(16px, 1.45vw, 21px); }
-.rank-hero .studio-button { margin-top: 22px; }
-
-.rank-panel { border-top: 2px solid var(--studio-ink); }
-.rank-field { display: grid; gap: 4px; padding-top: 14px; }
-.rank-field > span { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-
-.rank-field input {
-  width: 100%;
-  padding: 6px 0 10px;
-  border: 0;
-  border-bottom: 2px solid var(--studio-ink);
-  border-radius: 0;
-  background: transparent;
-  color: var(--studio-ink);
-  font-size: clamp(28px, 3.2vw, 52px);
-  font-weight: 800;
-  letter-spacing: -.05em;
-  line-height: 1.05;
+.rank-query {
+  position:absolute; bottom:11%; left:20%; width:65%; display:flex; align-items:center; gap:12px;
+  padding:8px 8px 8px 22px; background:var(--studio-base); border:2px solid;
+  transform:rotate(-4deg);
 }
-
-.rank-note,
-.rank-empty { max-width: 48ch; margin-top: 12px; font-size: 15px; }
-
-.rank-results { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-
-.rank-results li {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px;
-  background: var(--studio-paper);
+.rank-query:focus-within { outline:2px solid; outline-offset:4px; transform:none }
+.rank-entry { position:relative; flex:1; min-width:0; font-size:clamp(16px,1.75cqw,26px); font-weight:700; letter-spacing:-.04em }
+.rank-query input { width:100%; padding:0; background:none; border:0; font:inherit; letter-spacing:inherit; outline:none }
+.rank-entry span { position:absolute; left:0; top:50%; translate:0 -50%; max-width:100%; overflow:hidden; white-space:nowrap; pointer-events:none }
+.rank-entry input:focus + span { visibility:hidden }
+@media (prefers-reduced-motion:no-preference) {
+  .rank-entry span::after { content:""; display:inline-block; width:2px; height:1em; vertical-align:-.1em; background:currentColor; margin-left:3px; animation:rank-caret .95s steps(2) infinite }
 }
-
-.rank-results p:first-child { color: var(--studio-coral-type); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.rank-results h3 { margin-top: 4px; font-size: clamp(22px, 2vw, 32px); line-height: 1.05; letter-spacing: -.045em; }
-.rank-results li p:last-child { max-width: 42ch; margin-top: 6px; }
-.rank-thumb { position: relative; aspect-ratio: 1; margin: 0; background: var(--studio-base); }
-
-.rank-passages-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.15fr);
-  gap: clamp(24px, 4vw, 72px);
-  align-items: start;
+@keyframes rank-caret { 50% { opacity:0 } }
+.rank-query button { background:var(--studio-ink); color:var(--studio-cream); width:clamp(44px,4cqw,60px); aspect-ratio:1; display:grid; place-items:center }
+.rank-query button:hover { color:var(--studio-lime) }
+.rank-strip { display:flex; overflow:hidden; background:var(--studio-ink); color:var(--studio-cream) }
+.rank-strip > div { flex:none; display:flex; min-width:100%; justify-content:space-around; height:76px }
+.rank-strip span { white-space:nowrap; display:flex; align-items:center; gap:clamp(20px,3vw,52px); padding-right:clamp(20px,3vw,52px); font-weight:800; font-size:clamp(22px,2vw,32px); letter-spacing:-.06em }
+.rank-strip svg { color:var(--studio-lime); width:36px }
+.rank-lab:focus { outline:none }
+.rank-queries,.rank-switch { display:flex; gap:4px }
+.rank-queries button,.rank-switch button { flex:1; display:flex; justify-content:center; align-items:center; gap:12px; background:var(--studio-paper); padding:18px 10px; line-height:1.3 }
+.rank-queries button { font-size:clamp(16px,1.55vw,23px); letter-spacing:-.04em }
+.rank-queries button:hover,.rank-switch button:hover { background:var(--studio-lime) }
+.rank-queries button[aria-pressed=true],.rank-switch button[aria-pressed=true] { color:var(--studio-cream); background:var(--studio-ink) }
+.rank-queries button:focus-visible,.rank-switch button:focus-visible,.rank-metrics button:focus-visible,.rank-query button:focus-visible { outline-color:var(--studio-ink); position:relative; z-index:1 }
+.rank-empty { margin-bottom:16px; font-weight:700 }
+.rank-example { margin-top:4px; display:grid; grid-template-columns:1fr 1fr; background:var(--studio-cream) }
+.rank-result { padding:clamp(22px,3.8vw,60px) }
+.rank-switch { gap:0; width:fit-content }
+.rank-switch button { flex:none; padding:10px 15px; font-size:14px }
+.rank-snippet { background:var(--studio-base); padding:clamp(18px,2vw,32px); margin:26px 0 32px }
+.rank-snippet strong,.rank-work span,.rank-chart-label span,.rank-result h4 { font-size:13px; font-weight:800 }
+.rank-snippet h3,.rank-bakery strong { font-size:clamp(26px,2.55vw,40px); line-height:1.05; font-weight:800; letter-spacing:-.055em }
+.rank-snippet h3 { margin:12px 0; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.13em }
+.rank-result h4 { margin:0 0 8px }
+.rank-result p { max-width:48ch }
+.rank-work { display:flex; flex-direction:column; min-width:0; background:var(--studio-ink); color:var(--studio-cream) }
+.rank-photo { position:relative; flex:1; margin:0; min-height:310px; overflow:hidden }
+.rank-work[data-square=true] .rank-photo { background:var(--studio-paper) }
+.rank-work > div { display:grid; grid-template-columns:1fr auto; gap:3px 20px; align-items:center; padding:20px 26px }
+.rank-work strong { grid-row:1/3; font-size:clamp(22px,2vw,32px); letter-spacing:-.06em }
+.rank-work b { color:var(--studio-lime) }
+.rank-services { color:var(--studio-cream); background:var(--studio-ink) }
+.rank-service-grid,.rank-report-grid,.rank-faq .studio-frame { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(34px,6vw,96px) }
+.rank-service-grid { align-items:center }
+.rank-service + .rank-service { margin-top:4px }
+.rank-service:has([aria-pressed=true]) { background:var(--studio-cream); color:var(--studio-ink) }
+.rank-service:has([aria-pressed=true]) button { color:var(--studio-ink); padding-inline:22px }
+.rank-service button { width:100%; display:grid; grid-template-columns:24px 1fr auto; text-align:left; align-items:center; gap:14px; padding:clamp(20px,2.15vw,34px) 0; font-size:clamp(26px,2.6vw,42px); letter-spacing:-.055em; line-height:1.05 }
+.rank-service button[aria-pressed=false]:hover { color:var(--studio-lime) }
+.rank-service button[aria-pressed=false] svg:last-child { rotate:-45deg }
+.rank-service button:focus-visible { outline-color:var(--studio-cream) }
+.rank-service > div { padding:0 22px 30px 60px; max-width:46ch }
+.rank-service strong { display:block; margin-top:12px }
+.rank-bakery { position:relative; display:flex; align-items:end; min-height:clamp(480px,42vw,675px); padding:clamp(18px,3vw,44px); overflow:hidden }
+.rank-bakery img { object-fit:cover }
+.rank-bakery > div { position:relative; background:var(--studio-lime); color:var(--studio-ink); padding:clamp(18px,2vw,32px); width:min(100%,500px) }
+.rank-bakery strong { display:block }
+.rank-bakery p { margin-top:10px }
+.rank-report { background:var(--studio-purple) }
+.rank-metrics button { width:100%; display:flex; justify-content:space-between; gap:12px; align-items:center; background:var(--studio-cream); margin-bottom:4px; font-size:clamp(20px,2vw,32px); letter-spacing:-.045em; padding:14px 20px }
+.rank-metrics button:hover { background:var(--studio-base) }
+.rank-metrics button[aria-pressed=true] { color:var(--studio-cream); background:var(--studio-ink) }
+.rank-metrics p { margin-top:20px; max-width:42ch; font-weight:600 }
+.rank-chart { display:flex; flex-direction:column; background:var(--studio-ink); color:var(--studio-cream); padding:clamp(20px,3vw,44px) }
+.rank-chart-label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:32px }
+.rank-chart-label strong { font-size:clamp(20px,1.9vw,30px); letter-spacing:-.04em }
+.rank-bars { display:flex; flex:1; min-height:200px; gap:clamp(8px,1.3vw,20px) }
+.rank-bars button { flex:1; display:grid; grid-template-rows:minmax(0,1fr) auto; gap:12px; align-items:end }
+.rank-bars span { display:block; width:100%; background:var(--studio-cream); min-height:4px }
+.rank-bars button[aria-pressed=true] span,.rank-bars button:hover span { background:var(--studio-purple) }
+.rank-bars button[aria-pressed=true] b { text-decoration:underline; text-underline-offset:.25em }
+.rank-bars b { font-size:14px }
+.rank-faq .studio-frame h2 { font-size:clamp(45px,6.4vw,98px) }
+.rank-faq details { background:var(--studio-paper); margin-bottom:4px }
+.rank-faq details[open],.rank-faq summary:hover { background:var(--studio-lime) }
+.rank-faq summary { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px; font-size:clamp(20px,1.8vw,27px); letter-spacing:-.05em; font-weight:800; line-height:1.15 }
+.rank-faq details p { padding:0 22px 24px; max-width:58ch }
+.rank-faq nav { display:flex; flex-wrap:wrap; gap:0 22px; margin-top:20px }
+@media (prefers-reduced-motion:no-preference) {
+  .rank-strip > div { animation:rank-run 32s linear infinite }
+  .rank-strip:hover > div { animation-play-state:paused }
+  .rank-photo img,.rank-bakery img { transition:scale .7s var(--studio-ease) }
+  .rank-photo:hover img,.rank-bakery:hover img { scale:1.025 }
+  .rank-page button,.rank-query,.rank-service svg { transition:transform .4s var(--studio-ease),background-color .35s var(--studio-ease),rotate .4s var(--studio-ease) }
+  .rank-query:hover { transform:none }
+  .rank-bars span { transition:height .65s var(--studio-ease),background-color .3s var(--studio-ease) }
+  .rank-example,.rank-snippet,.rank-bakery > div > div,.rank-metrics p,.rank-service > div,.rank-faq details[open] p { animation:studio-panel-in .45s var(--studio-ease) both }
 }
-
-.rank-passages h2 { font-size: clamp(42px, 5.6vw, 88px); line-height: .96; letter-spacing: -.069em; }
-.rank-passages ol { margin: 0; padding: 0; list-style: none; }
-
-.rank-passages li {
-  display: grid;
-  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
-  gap: 16px;
-  padding-block: 22px;
-  border-top: 1px solid var(--studio-ink);
+@keyframes rank-run { to { transform:translateX(-100%) } }
+@media(max-width:1050px) {
+  .rank-copy { width:47% }
+  .rank-portrait { width:53vw }
+  .rank-copy .studio-hero-actions { gap:6px 16px }
+  .rank-copy .studio-hero-actions a { font-size:14px }
+  .rank-copy .studio-button { padding-inline:11px; gap:9px }
+  .rank-query { width:72%; left:17%; gap:8px; padding:6px 6px 6px 12px }
+  .rank-work > div { grid-template-columns:1fr; gap:4px }
+  .rank-work strong { grid-row:auto; margin-bottom:10px }
+  .rank-service-grid,.rank-report-grid,.rank-faq .studio-frame { gap:32px }
 }
+@media(max-width:760px) {
+  .rank-poster { display:flex; flex-direction:column; align-items:start; padding:95px 0 0; min-height:0 }
+  .rank-copy { width:100% }
+  .rank-copy h1 { font-size:clamp(72px,18.2cqw,122px); line-height:.93; white-space:nowrap; margin:.22em 0 }
+  .rank-copy br { display:none }
+  .rank-copy .studio-hero-details { gap:12px }
 
-.rank-passages li:last-child { border-bottom: 1px solid var(--studio-ink); }
-.rank-passages h3 { font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -.045em; }
-.rank-passages li p { max-width: 42ch; }
-
-.rank-report { background: var(--studio-paper); }
-.rank-report dl { margin: 0; }
-.rank-report dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: 16px;
-  padding-block: 18px;
-  border-top: 1px solid var(--studio-ink);
+  .rank-portrait { position:relative; right:auto; width:100vw; align-self:center; margin:16px 0 0 }
+  .rank-query { width:88%; left:6% }
+  .rank-queries { display:grid }
+  .rank-queries button { padding:12px 16px; justify-content:start }
+  .rank-example,.rank-service-grid,.rank-report-grid,.rank-faq .studio-frame { grid-template-columns:minmax(0,1fr) }
+  .rank-photo { min-height:0; aspect-ratio:1.55; flex:auto }
+  .rank-work > div { padding:18px }
+  .rank-work[data-square=true] .rank-photo { aspect-ratio:1 }
+  .rank-service button { font-size:24px; gap:6px }
+  .rank-service:has([aria-pressed=true]) button { padding-inline:12px }
+  .rank-service > div { padding:0 16px 24px 42px }
+  .rank-bakery { min-height:420px }
+  .rank-bars { gap:4px }
+  .rank-chart { padding:20px 12px }
+  .rank-chart-label { padding:0 6px }
 }
-.rank-report dl > div:last-child { border-bottom: 1px solid var(--studio-ink); }
-.rank-report dt { font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; letter-spacing: -.03em; }
-.rank-report dd { max-width: 52ch; margin: 0; }
-
-.rank-close {
-  position: relative;
-  background: var(--studio-base);
-  scroll-margin-top: 20px;
-}
-
-/* Studio pages don't load the Tailwind utility sheet, so the flood's
-   layout is set here. The copy sits on top; empty space still hits the fluid. */
-.rank-close-flood {
-  position: relative;
-  height: 100svh;
-  width: 100%;
-  overflow: hidden;
-  user-select: none;
-  touch-action: pan-y;
-}
-
-.rank-close-flood > canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.rank-close-copy {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  left: 0;
-  padding-top: var(--studio-space);
-  pointer-events: none;
-}
-
-.rank-close-copy a { pointer-events: auto; }
-
-.rank-close h2 { max-width: 16ch; font-size: clamp(36px, 4.8vw, 72px); line-height: .96; letter-spacing: -.06em; }
-.rank-close .studio-button { margin-block: 22px 6px; }
-.rank-close nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
-
-@media (max-width: 1050px) {
-  .rank-hero h1 { font-size: clamp(40px, 5.4vw, 68px); }
-}
-
-@media (max-width: 760px) {
-  .rank-hero-grid,
-  .rank-passages-grid,
-  .rank-passages li,
-  .rank-report dl > div { grid-template-columns: 1fr; }
-  .rank-hero h1 { font-size: clamp(37px, 10vw, 64px); }
-  .rank-results li { grid-template-columns: 84px minmax(0, 1fr); }
-}
-
-@media (max-width: 490px) {
-  .rank-field input { font-size: 28px; }
+@media(max-width:490px) {
+  .rank-copy h1 { font-size:18.6cqw }
+  .rank-copy .studio-hero-actions a { font-size:13px; gap:4px }
+  .rank-copy .studio-hero-actions { column-gap:10px }
+  .rank-switch button { font-size:13px; padding-inline:10px }
+  .rank-bars { gap:0; margin-inline:-8px }
+  .rank-bars button { min-width:0; padding-inline:2px }
+  .rank-bars b { text-align:center }
+  .rank-strip > div { height:60px }
 }
